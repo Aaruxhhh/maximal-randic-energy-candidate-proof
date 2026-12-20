@@ -1,11 +1,9 @@
 cff-version: 1.2.0
 message: "If you reference this candidate proof or verification package, please cite it as below. Note: this is an unrefereed AI-generated candidate computer-assisted proof."
 title: "Candidate Computer-Assisted Proof: Maximal Randic Energy of Connected Graphs (Conjecture 2 of Allem-Molina-Pastine)"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-20"
-license:
-  - MIT
-  - CC-BY-4.0
+# See LICENSE for component-specific terms.
 authors:
   - family-names: "Rawal"
     given-names: "Aarush"
