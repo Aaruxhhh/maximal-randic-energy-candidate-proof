@@ -2,7 +2,7 @@
 
 > **Status & Disclosure:** This is an **AI-generated candidate computer-assisted proof**, **not** an externally peer-reviewed or fully formalized proof. It was produced via prompted AI workflows and audited across five independent exact-arithmetic verification routes plus 34 partial Lean 4 lemmas. The curator (`Aarush Rawal`, ORCID: `0009-0006-0951-9644`) is not a mathematician and releases this repository openly so specialists can verify, formalize, or refute it.
 >
-> **DOI:** `[ZENODO DOI — paste after publishing v1.0.0 on Zenodo]`
+> **DOI:** [10.5281/zenodo.25460175](https://doi.org/10.5281/zenodo.25460175)
 
 ## Target Conjecture
 
