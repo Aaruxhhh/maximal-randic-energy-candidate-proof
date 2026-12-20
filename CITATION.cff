@@ -8,7 +8,7 @@ authors:
   - family-names: "Rawal"
     given-names: "Aarush"
     orcid: "https://orcid.org/0009-0006-0951-9644"
-# doi: "10.5281/zenodo.XXXXXXX"
+doi: "10.5281/zenodo.25460175"
 repository-code: "https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof"
 keywords:
   - randic energy
