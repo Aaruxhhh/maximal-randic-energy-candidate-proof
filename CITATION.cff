@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you reference this candidate proof or verification package, please cite it as below. Note: this is an unrefereed AI-generated candidate computer-assisted proof."
+title: "Candidate Computer-Assisted Proof: Maximal Randic Energy of Connected Graphs (Conjecture 2 of Allem-Molina-Pastine)"
+version: "1.0.0"
+date-released: "2026-12-20"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Rawal"
+    given-names: "Aarush"
+    orcid: "https://orcid.org/0009-0006-0951-9644"
+# doi: "10.5281/zenodo.XXXXXXX"
+repository-code: "https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof"
+keywords:
+  - randic energy
+  - normalized laplacian energy
+  - spectral graph theory
+  - computer-assisted proof
+  - lean4
+  - ai-assisted mathematics
