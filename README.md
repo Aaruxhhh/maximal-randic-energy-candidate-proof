@@ -2,7 +2,7 @@
 
 Which connected graph on a fixed number of vertices maximizes Randić energy? This candidate computer-assisted proof addresses [Conjecture 2 of Allem, Molina and Pastine](https://arxiv.org/abs/1811.08776), attributed to Gutman, Furtula and Bozkurt. It proposes the sun at odd orders and the balanced double sun at even orders, with the triangle also attaining equality at order three.
 
-[Read the manuscript](randic-proof.pdf) · [Lean verification status](STATUS.md) · [Build log](run.log) · [Zenodo version history](https://doi.org/10.5281/zenodo.25460174)
+[Read the manuscript](randic-proof.pdf) · [Lean verification status](STATUS.md) · [Build log](run.log) · [Zenodo v1.1.0](https://doi.org/10.5281/zenodo.25476689) | [Zenodo version history](https://doi.org/10.5281/zenodo.25460174)
 
 ## Version 1.1.0
 
