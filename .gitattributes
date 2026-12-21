@@ -1,0 +1,5 @@
+* text=auto
+*.lean text eol=lf
+cases.csv -text
+*.pdf binary
+run.log -text

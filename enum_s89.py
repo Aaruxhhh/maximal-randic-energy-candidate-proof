@@ -12,6 +12,9 @@ import sys
 from itertools import combinations, permutations
 import networkx as nx
 
+if not __debug__:
+    raise RuntimeError("Assertions required. Run without -O or -OO.")
+
 def build_4_shapes(s):
     shapes = []
     shapes.append(("path", nx.path_graph(s)))

@@ -1,0 +1,116 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Certificate SHA256 c408d4a5924d7400b5699a5afcb7c2a8eab67ad43adbf2ba694f6ba0728fb024
+Accepted RandicBoxes 9474eb839d9c6b22470f319d57362580df9ee4585ea0fe2171db0762f099861f
+Accepted RandicArithmetic 1c53dcb446f354017cd5142d1a835b401b1dd1fc937325ad2aae48376a87bfa7
+Accepted RandicReplay 2161c33510caed8dfffae2ad0a09d33d6355ecad66f847b62269c08e487dd014
+Accepted RandicCertificate 7c2da4ae1218453402d7b80c465019c91d4aaf4b3e3f92f5f415558ecf9444d9
+Accepted RandicTests 619d0844f186dc88b6aa1b14815e7a2d1ba71a1aaa2ca20617a86b3638271a28
+Accepted RandicSpectral 893a6c382c98496a77a9d8479dbfe1c778cd2dfb54532c72fe3bacafde004b8d
+Accepted RandicAnalytic b9d7bd2d42c6db1c03c91a8940067acddc09354521162679f3a462d318513f10
+Accepted RandicBounds 660f83a1aa7e9124befea5d4ebcf16402a795a2aa107189faf97bba4037f8c82
+Accepted RandicReduction 8dc28d481d915298c8f21e88538c9e78d5a65210b49f8cf2149b4a187ae35172
+Accepted RandicIntegral ef2ba595c8c4fc4c039e015e00a5222f36a80a952676d6793537b7a6d26f3f98
+Accepted RandicAnalyticExtended 7a2d593c7f73c10ea67f0e984282b1b132f36247b262747692f1d1e67b045909
+Accepted RandicDeterminant e6c10e8df60a6f6c37abe532ea9d879ca07942ec7d2fd8c8cb885af6afc3aa88
+Accepted RandicCommon 5ab40dd067eef8ccbb680245ae05c7c951fed988361685dc15a1ca9c0085c041
+Accepted RandicTarget 63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204
+Accepted RandicForest 7b3dd33e22bb06f8403caca872439396f6ce35c4a0db39841e650d154a8520e8
+Accepted RandicBridge 13e5c7f0c02670c8b89419b421692814e9eef3f37927744f4d44e8a2d5ccb90d
+Accepted RandicComplex 2d7b96c616fc301491857e2983b0578fb5d56dfdc48a7746c6c0eb971860cca6
+Accepted RandicCheck c89a943dc91e45ca2f24e2bcfa0ce8fdafc4c9ca70c617c912e02c26b54605d5
+Randic.MaximalRandic : Prop
+'RandicAnalytic.sqrt2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.delta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.double_sun_phi_strict_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.balanced_double_sun_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.common_neighbor_gain_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubicG_pos_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_k_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_sqrt_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_u1_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.one_vertex_core_u1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.branch_k_ge_4_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.core_size_lt_ten_no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.core_size_lt_ten_one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.even_convex_monotone_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.benchmark_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.rational_similarity_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.double_sun_balanced_unique_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.double_sun_balance_strictly_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_line2_monotone_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_u_ge_3_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_u2_u1_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.one_vertex_core_u1_all_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.rational_similarity_edges_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.schur_arm_2x2_and_local_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.hermitian_ip_light_real_part' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.domination_sign_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.compression_order_and_parity' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.handshaking_le_s' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.section6_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.descartes_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.tpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.enclosed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.passed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.divide_covers' depends on axioms: [propext, Quot.sound]
+'Randic.head_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.numerical_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.scaled_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.matrix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.all_boxes_limit' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.certificate_checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.starting_boxes_covered' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.common_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_step_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.no_branch_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.branch_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.at_most_one_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.det_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.det_integrand_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.determinant_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.graph_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.primitive_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.kernel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.log_term_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.log_term_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.scalar_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.delta_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.core_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.max_core_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.covered_of_pass' depends on axioms: [propext, Quot.sound]
+'Randic.covered_of_divide' depends on axioms: [propext, Quot.sound]
+'Randic.replay_covers' depends on axioms: [propext, Quot.sound]
+'Randic.hermitianR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.rotated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.sign_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.mask_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.sun_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.double_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.balanced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.rejects_corruptions' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.checked_profile' depends on axioms: [propext, Lean.ofReduceBool]
+'Randic.gram_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.projected_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.forest_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.complex_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.shift_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.complex_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 93 axiom reports. Compiler-trusting results: Randic.all_boxes_limit, Randic.certificate_checked, Randic.starting_boxes_covered, Randic.rejects_corruptions, Randic.checked_profile
+Open proposition: Randic.MaximalRandic. No end-to-end proof.

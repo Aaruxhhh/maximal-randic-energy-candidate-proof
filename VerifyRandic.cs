@@ -155,7 +155,7 @@ namespace RandicExactVerify
             return BigInteger.GreatestCommonDivisor(BigInteger.Abs(a), BigInteger.Abs(b));
         }
 
-        static void BenchmarkBounds(int L, int? exactN, out Rat outLo, out Rat outHi)
+        internal static void BenchmarkBounds(int L, int? exactN, out Rat outLo, out Rat outHi)
         {
             Rat half = new Rat(1, 2);
             if (L % 2 == 1)
@@ -164,8 +164,11 @@ namespace RandicExactVerify
                 outHi = 2 + (L - 3) * High(half);
                 return;
             }
-            Rat lo = 2 + (L - 6) * Low(half);
-            Rat hi = 2 + (L - 6) * High(half);
+            // L=4 occurs in the separate single-center test. Reverse the
+            // directed endpoints of 1/sqrt(2) for the negative coefficient.
+            int c = L - 6;
+            Rat lo = 2 + c * (c < 0 ? High(half) : Low(half));
+            Rat hi = 2 + c * (c < 0 ? Low(half) : High(half));
             if (!exactN.HasValue)
             {
                 outLo = lo + 2;
@@ -182,6 +185,7 @@ namespace RandicExactVerify
             Require(innerLo > 0, "double sun inner radicand > 0");
             outLo = lo + Low(innerLo);
             outHi = hi + High(innerHi);
+            Require(outLo <= outHi, "reversed energy enclosure");
         }
 
         // Certify all analytic scalar inequalities from Sections 1, 3, 4, 5.
@@ -634,6 +638,7 @@ namespace RandicExactVerify
                 rows.Add(r);
             }
             Require(passCount == 278 && unbPassCount == 149, "pass/unbounded counts");
+            Require(tiedMin.Count == 2 && tiedMin[0] == 40 && tiedMin[1] == 81, "tied nodes");
             Require(minGap == 3988, "smallest certified gap");
             Console.WriteLine(string.Format(
                 "2) CSV schema validated: {0} nodes, {1} terminal ({2} unbounded), min gap {3}/{4} (tied nodes: {5}).",
@@ -842,16 +847,7 @@ namespace RandicExactVerify
             List<CsvRow> rows = LoadAndValidateCsv(csvPath);
             VerifyCoverage(rows);
 
-            // Cross-check the 40 tightest nodes + every 10th node using Faddeev-LeVerrier + Descartes.
-            List<CsvRow> byGap = new List<CsvRow>(rows);
-            byGap.Sort(delegate (CsvRow a, CsvRow b)
-            {
-                return BigInteger.Abs(a.TargetLo - a.EnergyHi).CompareTo(BigInteger.Abs(b.TargetLo - b.EnergyHi));
-            });
-            HashSet<int> descartesNodes = new HashSet<int>();
-            for (int i = 0; i < Math.Min(40, byGap.Count); i++) descartesNodes.Add(byGap[i].Node);
-            for (int i = 0; i < rows.Count; i++) if (rows[i].Node % 10 == 0) descartesNodes.Add(rows[i].Node);
-
+            // Cross-check all endpoints, including all split nodes.
             int inertiaCount = 0, descartesCount = 0;
             for (int ri = 0; ri < rows.Count; ri++)
             {
@@ -875,7 +871,7 @@ namespace RandicExactVerify
                     inertiaCount++;
                 }
 
-                if (descartesNodes.Contains(r.Node))
+
                 {
                     int L2;
                     BigInteger[] P = ScaledCharPoly(r.Edges, r.Boxes, out L2);
@@ -922,9 +918,10 @@ namespace RandicExactVerify
                 else
                     Require(tHiRat < new Rat(elo, T), string.Format("split justification node {0}", r.Node));
             }
+            Require(descartesCount == 10632, "incomplete Descartes check");
             Require(inertiaCount == 10632, string.Format("expected 10632 inertia checks, got {0}", inertiaCount));
             Console.WriteLine(string.Format("4) Exact Sylvester inertia certified: {0} checks across all 461 nodes (0 failures).", inertiaCount));
-            Console.WriteLine(string.Format("5) Independent Faddeev-LeVerrier + Descartes cross-check: {0} root counts across {1} nodes (0 failures).", descartesCount, descartesNodes.Count));
+            Console.WriteLine(string.Format("5) Independent Faddeev-LeVerrier + Descartes cross-check: {0} root counts across {1} nodes (0 failures).", descartesCount, rows.Count));
             Console.WriteLine("ALL CHECKS PASSED EXACTLY.");
         }
     }

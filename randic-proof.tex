@@ -12,7 +12,7 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \raggedbottom
 \makeatletter
 \def\ps@note{%
-  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Research draft\enspace / \enspace computer-assisted proof}%
+  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Version 1.1.0\enspace / \enspace computer-assisted proof}%
   \def\@oddfoot{\color{ink}\sffamily\small Maximal Randić energy of connected graphs\hfil\thepage}%
   \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
@@ -30,7 +30,7 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \newcommand{\file}[1]{\texttt{#1}}
 \begin{document}
 \heading{Maximal Randić energy of connected graphs}
-\textit{A computer-assisted proof of the sun and balanced double sun bounds}
+\textit{A candidate computer-assisted proof of the sun and balanced double sun bounds}
 
 For a simple connected graph \(G\) on \(n\ge2\) vertices, let \(d_v\) be the degree of \(v\).
 The Randić matrix \(R\) has entry \(1/\sqrt{d_v d_w}\) on an edge \(vw\) and zero elsewhere.
@@ -76,7 +76,7 @@ For every finite simple connected graph \(G\),
 \]
 Here \(p,q\) are nonnegative integers. Equality requires the indicated graph up to isomorphism, except at \(n=3\), where \(K_3\) also attains the maximum.
 
-The target is Conjecture 2 of Allem, Molina and Pastine [2], attributed to Gutman, Furtula and Bozkurt [1]. The argument uses the extremal spectra in [2], rederived below in a common normalization. Earlier partial results include starlike trees of odd order [2], coral trees [3] and Kragujevac-like trees [4].
+The target is Conjecture 2 of Allem, Molina and Pastine [2], attributed to Gutman, Furtula and Bozkurt [1]. Section 1 computes the benchmark energies directly. Earlier partial results include starlike trees of odd order [2], coral trees [3] and Kragujevac-like trees [4].
 
 \sub{How the proof works}
 Scale by \(\sqrt2\) and consider the deficit
@@ -88,14 +88,16 @@ The sun has deficit \(\delta\) for \(p\ge1\), and the balanced double sun has de
 For a graph competitive with the conjectured extremizer, the core has at most nine vertices. The multiplicities of pendant paths can still be arbitrarily large. Convexity turns whole intervals of multiplicities, including unbounded intervals, into individual matrix inequalities. The final check uses only integers and rational numbers.
 
 \smallskip
-{\small\color{ink}\textbf{Curator / Disclosure.} Curated and released by Aarush Rawal (ORCID: 0009-0006-0951-9644). This is an AI-generated candidate computer-assisted proof, independently checked across multiple exact-arithmetic verifiers and partial Lean 4 lemmas. The curator is not a mathematician; the analytic argument has \emph{not} been externally refereed or fully formalized in Lean. It is shared openly for specialist review, formalization, or refutation. No priority or publication claim is made.}
+{\small\color{ink}\textbf{Status and provenance.} Aarush Rawal (ORCID 0009-0006-0951-9644) curated the AI-generated argument and code. Section 10 describes the changes. The argument awaits external review and full formal verification. No priority claim is made.}
 
 \newpage
 \heading{1. Pendant paths and the benchmark energies}
-The cases \(n\le3\) follow directly: for \(n=1\) the sole graph is \(K_1=S_0\) (\(\RE=0\)), for \(n=2\) the sole graph is \(K_2=D_{0,0}\) (\(\RE=2\)), and for \(n=3\) the path \(P_3=S_1\) and triangle \(K_3\) have \(R\)-spectra
-\(\{1,0,-1\}\) and \(\{1,-1/2,-1/2\}\), respectively (both with \(\RE=2\)). For \(n\ge4\), mark each leaf whose neighbor has degree two, together with that neighbor, as an \emph{arm}. These pairs are pairwise disjoint: a leaf cannot be the degree-two vertex of another arm, and if two leaves shared one degree-two neighbor then connectivity would force \(G=P_3\), contradicting \(n\ge4\). If two arms meet by an edge, that edge must join their degree-two vertices, so connectivity forces \(G=P_4=D_{1,0}\), already the proposed extremizer. Set this graph aside.
+The sole graphs on one and two vertices are \(S_0\) and \(D_{0,0}\), of energies 0 and 2. At order three \(P_3=S_1\) and \(K_3\) have respective \(R\)-spectra
+\(\{1,0,-1\}\) and \(\{1,-1/2,-1/2\}\), both giving energy 2.
 
-Delete all arms and all remaining leaves simultaneously, using the original degrees. The remaining graph \(H\) is nonempty and connected. Indeed, if \(H\) were empty then either an arm would exist (whose degree-two vertex would have to meet a leaf, giving \(P_3\), or another arm, giving \(P_4\)) or every vertex would be a leaf (impossible for connected \(n\ge4\)). Moreover, no remaining leaf can attach to an arm (again forcing \(P_3\)), so every removed arm and leaf attaches to a single vertex of \(H\); deleting the arm leaves first, then the remaining degree-one vertices, preserves connectivity. For \(i\in H\) write
+For \(n\ge4\), mark each leaf with a degree-two neighbor together with that neighbor as an \emph{arm}. Two leaves sharing such a neighbor force \(P_3\), so the pairs are disjoint. Adjacent arms force \(P_4=D_{1,0}\), which we set aside.
+
+Remove all arms and all remaining leaves simultaneously, using original degrees. A removed piece attaches once to a surviving vertex. Indeed, attachment to a leaf or another arm would force \(K_2,P_3\) or \(P_4\). Thus the remaining graph \(H\) is nonempty and connected, since a simple path between surviving vertices cannot enter any removed piece. Write
 \[
  s=|V(H)|,\quad k_i=\deg_H i,\quad m_i=\#\text{ arms at }i,\quad
  u_i=\#\text{ direct leaves at }i,\quad d_i=k_i+m_i+u_i .
@@ -115,11 +117,11 @@ For \(S_p\), \(p\ge1\), compression gives the path on three vertices with both w
 \[
  1,\quad\sqrt{1-a},\quad\sqrt{2ab},\quad\sqrt{1-b},\quad 1.
 \]
-Its eigenvalues are \(\pm\sqrt2,\pm r,\pm t\), with \(r,t>0\). Indeed, when \(p,q\ge1\) the graph is connected and bipartite so its normalized adjacency eigenvalues \(\pm1\) survive compression as \(\pm\sqrt2\); if \(p=0\) or \(q=0\) then the vanishing coupling splits off isolated weight-\(1\) pair(s) (contributing \(\pm1\)) and a connected bipartite \(P_4\) or \(K_2\) (still contributing \(\pm\sqrt2\)). The sum of squared edge weights gives \(\tr(C^2)=2(4-a-b+2ab)\), so subtracting \(2(\sqrt2)^2=4\) yields \(r^2+t^2=2-a-b+2ab\). The unique perfect matching takes the first, third and fifth edges, so \(\det C=-2ab=(-2)(-r^2)(-t^2)\) and hence \(rt=\sqrt{ab}>0\). Putting \(h=p+q\) and \(v=ab\), we have \(a+b=(h+2)v\), so \((r+t)^2=2-hv+2\sqrt v\) and consequently
+The spectrum is \(\pm\sqrt2,\pm r,\pm t\). Indeed \(R\) has eigenvectors \((\sqrt{d_i})_i\) and its bipartition-signed version for \(1,-1\). The pairs removed or added in \(S\) have eigenvalues \(\pm1\), so \(\pm\sqrt2\) survive even if a coupling vanishes. Bipartiteness gives the other pairs. The unique perfect matching gives determinant \(-2ab\), so \(r,t>0\) may be chosen with \(rt=\sqrt{ab}\). Half the trace of the square equals \(4-a-b+2ab\), giving \(r^2+t^2=2-a-b+2ab\). Put \(h=p+q,\ v=ab\). Since \(a+b=(h+2)v\),
 \[
  \D(D_{p,q})=6-2\sqrt2-2\sqrt{2+2\sqrt v-hv}. \tag{1}
 \]
-For \(h\ge2\), let \(\phi(v)=2\sqrt v-hv\). Since \((p+1)+(q+1)=h+2\), every feasible \(v\) satisfies \(v\ge v_{\min}\ge 4/(h+2)^2\), so \(\phi'(v)=1/\sqrt v-h\le(h+2)/2-h\le0\), with strict inequality for all \(v>v_{\min}\) (equality \(1/\sqrt v=h\) holds only at \(h=2,v=1/4\), which is \(p=q=1\)). Thus \(\phi(v)\) decreases strictly from its value at the smallest feasible \(v\), and \(\D(D_{p,q})\) increases strictly with \(v\). Since \((p+1)(q+1)\) is uniquely maximized at \(|p-q|\le1\) up to swapping \(p\) and \(q\), balance uniquely minimizes \(\D(D_{p,q})\). For \(h=0,1\) there is just one unordered pair. At balance, \((p-q)^2\le1\) gives \(4(p+1)(q+1)=(h+2)^2-(p-q)^2\ge h^2+4h+3>h^2\), so \(2\sqrt v-hv>0\) and hence \(\D(D_{p,q})<2\delta=6-4\sqrt2\).
+For \(h\ge2\), the derivative of \(2\sqrt v-hv\) is \(1/\sqrt v-h\le(h+2)/2-h\le0\) by AM--GM. Equality requires \(h=2,v=1/4\), the left endpoint. Thus the deficit increases strictly with \(v\). The product \((p+1)(q+1)=((h+2)^2-(p-q)^2)/4\) is maximal only at balance up to exchange. For \(h=0,1\) there is one unordered pair. At balance \(4/v\ge(h+2)^2-1>h^2\), hence \(2\sqrt v-hv>0\) and \(\D(D_{p,q})<2\delta\).
 
 \newpage
 \heading{2. A local lower bound on the deficit}
@@ -128,13 +130,13 @@ For real symmetric \(X\), integration by parts on each eigenvalue gives
  \tn X=\frac{2}{\pi}\int_0^\infty\log|\det(I+\ii xX)|\,\frac{dx}{x^2}.
  \tag{2}
 \]
-Indeed, for \(\lambda\ne0\), integrating by parts with \(dv=x^{-2}dx\) gives vanishing boundary terms at \(0^+\) and \(\infty\) (since \(\log(1+\lambda^2x^2)/x\to0\) at both ends) and leaves \(\int_0^\infty\frac{2\lambda^2}{1+\lambda^2x^2}\,dx=2|\lambda|\cdot\frac\pi2=\pi|\lambda|\); the case \(\lambda=0\) is trivial, and \(|\det(I+\ii xX)|=\prod_j\sqrt{1+\lambda_j^2x^2}\). Assume \(s\ge2\).
+Indeed \(\log(1+\lambda^2x^2)/x\) vanishes at both ends, so the integral of \(\log(1+\lambda^2x^2)\) against \(dx/x^2\) equals \(\int_0^\infty 2\lambda^2/(1+\lambda^2x^2)\,dx=\pi|\lambda|\). The determinant modulus is the product of the square roots of these \(1+\lambda^2x^2\). Assume \(s\ge2\).
 At a core vertex omit the subscript \(i\) when convenient and put
 \[
  t=m/d,\qquad b=2u/d,\qquad c=\sqrt{2k}/d,\qquad
  D(x)=1+\frac{t x^2}{1+x^2}+b x^2.
 \]
-Eliminate the pendant vertices from the complex symmetric (non-Hermitian) matrix \(I+\ii xS\) by a Schur complement, using the bilinear transpose \(v^{\mathsf T}A^{-1}v\) (no conjugation). Each arm has \(2\times2\) block \(\bigl(\begin{smallmatrix}1&\ii x\\\ii x&1\end{smallmatrix}\bigr)\) of determinant \(1+x^2>0\), invertible for all real \(x\); its contribution to the center diagonal is \(-(\ii x/\sqrt d)^2/(1+x^2)=+x^2/(d(1+x^2))\). Each direct leaf has block \((1)\) and contributes \(-(\ii x\sqrt{2/d})^2=+2x^2/d\) there. Conjugating the remaining matrix by the diagonal matrix of \(\sqrt{d_i}\), with the inverse on the left, gives
+Take the Schur complement in the complex symmetric \(I+\ii x S\), using transpose without conjugation. An arm block has diagonal \(1\), off-diagonal \(\ii x\), determinant \(1+x^2\) and inverse diagonal \(1/(1+x^2)\). It adds \(-(\ii x/\sqrt d)^2/(1+x^2)\) to the center diagonal. Each direct leaf adds \(2x^2/d\). Conjugating the remaining matrix by \(\operatorname{diag}(\sqrt{d_i})\), inverse on the left, gives
 \[
  \det(I+\ii x S)=(1+x^2)^{\sum m_i}\det B,\qquad
  B_{ii}=D_i(x),\qquad B_{ij}=\frac{\ii\sqrt2 x}{d_i}\,\mathbf1_{ij\in E(H)}\quad(i\ne j).
@@ -149,22 +151,31 @@ Thus the squared Hermitian norm of row \(i\) is \(D_i^2+c_i^2x^2\). Introduce th
  \end{pmatrix},
  \qquad \gamma_i=3+u_i-\tn{W_i}.
 \]
-Eliminating the same pendant blocks gives \(\det(I+\ii xW_i)=(1+x^2)(D_i+\ii cx)\), so the integral of the log row norm with the measure in (2) is \(\tn{W_i}-2\). Note that \(|\det(I+\ii xS)|\ge1\) and \(D_i(x)\ge1\), so every logarithm is finite and integrable on \((0,\infty)\). Hadamard's inequality \(|\det B|\le\prod_i\lVert\mathrm{row}_i(B)\rVert_2\) (valid for arbitrary complex matrices with Hermitian row norms) therefore gives \(\D(G)\ge\sum_i\gamma_i\).
+The same elimination gives \(\det(I+\ii xW_i)=(1+x^2)(D_i+\ii cx)\), so the log row norm integrates to \(\tn{W_i}-2\) with the measure in (2). All log moduli here are \(O(x^2)\) at zero and \(O(\log x)\) at infinity by the determinant factorizations. In particular \(\det B\ne0\) everywhere.
 
-Explicitly, \(\tn S\le 2\sum_i m_i+\sum_i(\tn{W_i}-2)\), and subtracting this from \(s+\sum_i(2m_i+u_i)\) gives the claimed sum of local costs.
+Hadamard's inequality gives \(\tn S\le 2\sum_i m_i+\sum_i(\tn{W_i}-2)\). Subtracting from \(n\) yields \(\D(G)\ge\sum_i\gamma_i\).
 
 \sub{An extra term from common neighbors}
 Call a vertex \emph{light} if \((k,m,u)=(2,0,0)\) or \((1,1,0)\). Form \(J\) on the light vertices by joining any two with a common neighbor in \(H\). For any forest \(F\subseteq J\),
 \[
  \boxed{\displaystyle \D(G)\ \ge\ \sum_i\gamma_i+\frac{|E(F)|}{16}.} \tag{3}
 \]
-To see this, normalize the rows of \(B\) in the Hermitian norm, place all vertices outside \(F\) first, root every tree of \(F\), and order parents before children. In Gram--Schmidt the residual norm of each non-root vertex of \(F\) is at most
-\(\sqrt{1-|\rho_{ij}|^2}\), where \(\rho_{ij}\) is its Hermitian inner product with its parent (all other factors are at most \(1\)). Since \(\det B\ne0\) for all real \(x\), we have \(0\le|\rho_{ij}|^2<1\) pointwise on \((0,\infty)\). Moreover, near \(x=0\) one has \(|\rho_{ij}|=O(x^2)\) (if \(ij\in E(H)\) then both light vertices satisfy \(d_i=d_j=2\), so the \(O(x)\) terms \(-\ii\sqrt2 x\,d_iD_i(x)\) and \(+\ii\sqrt2 x\,d_jD_j(x)\) cancel to \(O(x^3)\)), and as \(x\to\infty\) the light vertices satisfy \(D_i(x)\in[1,3/2]\) so \(1-|\rho_{ij}|^2=\Omega(x^{-2})\) (indeed, writing \(\tilde r_i=d_i\mathrm{row}_i(B)\) and picking \(m\in N_H(i)\cap N_H(j)\), the Lagrange minor on \((i,m)\) satisfies \(|(\tilde r_i)_i(\tilde r_j)_m-(\tilde r_i)_m(\tilde r_j)_i|^2=4x^4\mathbf1_{ij\in E(H)}+2d_i^2D_i(x)^2x^2\ge8x^2\), while \(\lVert\tilde r_i\rVert_2^2\lVert\tilde r_j\rVert_2^2=O(x^4)\)), hence \(x^{-2}\log(1-|\rho_{ij}|^2)\) is integrable even when \(|\rho_{ij}|\to1\) (as in \(C_4\)). Applying \(\log(1-y)\le-y\) pointwise gives a deficit gain of at least
-\(\pi^{-1}\int_0^\infty|\rho_{ij}|^2\,dx/x^2\) per edge of \(F\). We evaluate this lower bound next.
+Root each tree of \(F\) and order parents before children. Write \(r_i\) for row \(i\) of \(B\) and \(\rho_{ij}\) for the Hermitian inner product of the two normalized rows. In Gram--Schmidt, the preceding span contains the original parent row. Projection off this span leaves norm at most \(\sqrt{1-|\rho_{ij}|^2}\) for each normalized child. The other factors are at most one. Thus
+\[
+ \log|\det B|\le\sum_i\log\|r_i\|_2+\tfrac12\sum_{ij\in E(F)}\log(1-|\rho_{ij}|^2)
+ \le\sum_i\log\|r_i\|_2-\tfrac12\sum_{ij\in E(F)}|\rho_{ij}|^2.
+\]
+Nonsingularity gives \(|\rho_{ij}|<1\). Integrate the outer expressions. Distinct rows are orthogonal at \(x=0\), so \(\rho_{ij}=O(x)\) there. Each edge therefore gains the finite quantity \(\pi^{-1}\int_0^\infty|\rho_{ij}|^2\,dx/x^2\) or more in the deficit.
 
 \newpage
 \heading{3. The local estimates}
-Multiply row \(i\) by \(d_i\) to form \(\tilde r_i\) without changing normalized inner products. In the Hermitian inner product \(\langle\tilde r_i,\tilde r_j\rangle=\sum_\ell(\tilde r_i)_\ell\overline{(\tilde r_j)_\ell}\) (\(i\ne j\)), coordinate \(\ell=i\) gives \(-\ii\sqrt2 x\,d_iD_i(x)\mathbf1_{ij\in E(H)}\) and coordinate \(\ell=j\) gives \(+\ii\sqrt2 x\,d_jD_j(x)\mathbf1_{ij\in E(H)}\), both purely imaginary; each common neighbor \(\ell\in N_H(i)\cap N_H(j)\) contributes \((\ii\sqrt2 x)(-\ii\sqrt2 x)=+2x^2\). Hence \(\operatorname{Re}\langle\tilde r_i,\tilde r_j\rangle=2x^2|N_H(i)\cap N_H(j)|\ge2x^2\), and thus \(|\langle\tilde r_i,\tilde r_j\rangle|^2\ge4x^4\). This holds even when \(ij\) lies in a triangle or \(4\)-cycle. For light type \((2,0,0)\) we have \(d_i=2,D_i(x)=1\), so \(\lVert\tilde r_i\rVert_2^2=4+4x^2\); for light type \((1,1,0)\) we have \(d_i=2,D_i(x)\le3/2\), so \(\lVert\tilde r_i\rVert_2^2\le9+2x^2\). Thus \(\lVert\tilde r_i\rVert_2^2\le A_i^2+B_i^2x^2\) with \((A_i,B_i)=(2,2)\) or \((3,\sqrt2)\), respectively, and each forest edge gives at least
+Fix \(ij\in E(F)\). Multiply row \(i\) by \(d_i\) to form \(\tilde r_i\), preserving normalized inner products. In the convention linear in the first argument, direct multiplication gives
+\[
+ \langle\tilde r_i,\tilde r_j\rangle
+ =2x^2|N_H(i)\cap N_H(j)|+
+ \ii\sqrt2 x\,\mathbf 1_{ij\in E(H)}(d_jD_j-d_iD_i).
+\]
+The real part is at least \(2x^2\) because \(ij\) has a common neighbor. This covers adjacent vertices of a triangle and opposite vertices of a four-cycle. For light type \((2,0,0)\) the squared row norm is \(4+4x^2\). For \((1,1,0)\) it is at most \(9+2x^2\) since \(D_i\le3/2\). Thus \(\|\tilde r_i\|_2^2\le A_i^2+B_i^2x^2\) with \((A_i,B_i)=(2,2),(3,\sqrt2)\), respectively. Each forest edge gives at least
 \[
  \frac4\pi\int_0^\infty
  \frac{x^2\,dx}{(A_i^2+B_i^2x^2)(A_j^2+B_j^2x^2)}
@@ -177,7 +188,7 @@ Since \(s\ge2\) and \(H\) is connected, \(k\ge1\) and hence \(c=\sqrt{2k}/d>0\).
 \[
  r\ge1,\qquad (r+c)(r^2-1)=tr,\qquad \tn{W_i}=2r+c .
 \]
-Here the characteristic polynomial \((\lambda-c)(\lambda^2-1)-t\lambda=0\) at \(\lambda=-r\) gives the displayed relation, and \(\tn{W_i}=\lambda_1+\lambda_2+r=\tr+2r=2r+c\). The function
+Here the characteristic polynomial \((\lambda-c)(\lambda^2-1)-t\lambda=0\) at \(\lambda=-r\) gives the displayed relation, and \(\tn{W_i}=\lambda_1+\lambda_2+r=\tr(W_i)+2r=2r+c\). The function
 \((r+c)(r-1/r)\) is strictly increasing for \(r\ge1\). For \(X=3-\eta\) and \(z=(X-c)/2\ge1\), the bound \(\gamma_i\ge\eta\) is equivalent to \(r\le z\), i.e., \((z+c)(z^2-1)-tz\ge0\). Expanding \((z+c)z=(X^2-c^2)/4\) and substituting \(t=m/d=1-k/d=1-\sqrt{k/2}\,c\) yields
 \[
  g(c)=\left(X^2/4-2+\sqrt{k/2}\,c-c^2/4\right)z-c\ge0.
@@ -235,11 +246,11 @@ Here \(k=0\). If \(u=0\) the graph is a sun \(S_m\). Otherwise apply the same or
 \[
  \D(G)=3+u-2\sqrt2-2\sqrt{u/d}.
 \]
-(As a check, when \(m=0\) the graph is the star \(K_{1,u}\) with \(\tn S=2\sqrt2\) and deficit \(1+u-2\sqrt2\), matching \(3+u-2\sqrt2-2\).) For \(u\ge2\) this strictly exceeds the second line of (5) and hence exceeds \(0.3432\) (for \(u=2\), \(n=2m+3\ge4\) forces \(m\ge1\), so \(d\ge3\)). For \(u=1\), \(n=2d\) and \(d\ge3\), as \(P_4\) was set aside. If \(d\ge6\), the deficit exceeds \(0.3432\). For \(d=3,4,5\), the deficit is respectively greater than \(0.016,0.171,0.277\) (at \(d=4\) it equals \(\delta\)), while (1) for the balanced double sun is respectively less than \(0.010,0.128,0.191\). This disposes of the one-vertex core.
+(As a check, when \(m=0\) the graph is the star \(K_{1,u}\) with \(\tn S=2\sqrt2\) and deficit \(1+u-2\sqrt2\), matching \(3+u-2\sqrt2-2\).) For \(u\ge2\) the exact deficit strictly exceeds the second line of (5) and hence exceeds \(0.3432\) (for \(u=2\), \(n=2m+3\ge4\) forces \(m\ge1\), so \(d\ge3\)). For \(u=1\), \(n=2d\) and \(d\ge3\), as \(P_4\) was set aside. If \(d\ge6\), the deficit exceeds \(0.3432\). For \(d=3,4,5\), the deficit is respectively greater than \(0.016,0.171,0.277\) (at \(d=4\) it equals \(\delta\)), while (1) for the balanced double sun is respectively less than \(0.010,0.128,0.191\). This disposes of the one-vertex core.
 
 \newpage
 \heading{5. Why nine core vertices suffice}
-Call a graph competitive if its energy is at least the proposed maximum. Suppose \(s\ge2\) and \(G\) is competitive. Its deficit is \(\le\delta\) for odd order and \(<2\delta\) for even order. By (3)--(5), at most one core vertex has degree at least three, because each such vertex costs more than \(\delta\) (for \(u=0\) by Section 3; for \(u\ge1\), \(d=k+m+u\ge4\) excludes the three exceptional pairs in Section 4, giving \(\gamma_i>0.3432>2\delta>\delta\)). Call that vertex the branch vertex if present.
+Call a graph competitive if its energy is at least the proposed maximum. Suppose \(s\ge2\) and \(G\) is competitive. Its deficit is \(\le\delta\) for odd order and \(<2\delta\) for even order. By (3)--(5), at most one core vertex has degree at least three, because each such vertex costs more than \(\delta\) (for \(u=0\) by Section 3; for \(u\ge1\), \(k\ge3\) excludes all three exceptional pairs in Section 4, giving \(\gamma_i>0.3432>2\delta>\delta\)). Call that vertex the branch vertex if present.
 
 Apart from the branch vertex, let \(p\) count the nonlight vertices and \(q\) the light vertices. Every nonlight vertex with \(k\in\{1,2\}\) costs at least \(0.09\) by Sections 3 and 4. If there is a branch vertex, then \(p\le1\) (since \(2\times0.09=0.18>\delta\)). Its degree cannot be \(k\ge4\). In fact, at least \(k-p\) of its neighbors are light and form a clique in \(J\), giving a forest of at least \(k-p-1\) edges. Since \(0.09>1/16\), the expression \(0.09p+(k-p-1)/16\) is minimized at \(p=0,k=4\), where it equals \(3/16=0.1875>\delta\):
 \[
@@ -250,7 +261,7 @@ This together with the branch cost contradicts competitiveness.
 \sub{Counting light vertices}
 Form the common-neighbor graph on \emph{all} core vertices. It has at most two components, since vertices joined by an even walk in \(H\) belong to the same component (take steps two at a time, ignoring repetitions). Relative to any fixed vertex there are at most two parity classes, by concatenating walks (if \(H\) is non-bipartite, these classes overlap and only merge components).
 
-If \(H\) has maximum degree two, this graph also has maximum degree two. In the one-branch case its maximum degree is at most three. Indeed the degree at \(i\) is bounded by \(\sum_{j\sim i}(k_j-1)\) (triangles only decrease this count): at the branch vertex all three neighbors have \(k_j-1\le1\), and at any other vertex at most two neighbors exist with at most one having \(k_j-1=2\). Deleting a vertex of degree at most \(a\) increases the component count by at most \(a-1\) for \(a\ge1\), because every resulting component of its former component must contain at least one of its neighbors, and deletion never increases remaining degrees.
+If \(H\) has maximum degree two, this graph has maximum degree at most two. In the one-branch case its maximum degree is at most three. Indeed the degree at \(i\) is bounded by \(\sum_{j\sim i}(k_j-1)\) (repeated destinations are counted once): at the branch vertex all three neighbors have \(k_j-1\le1\), and at any other vertex at most two neighbors exist with at most one having \(k_j-1=2\). Deleting a vertex of degree at most \(a\) increases the component count by at most \(a-1\) for \(a\ge1\), because every resulting component of its former component must contain at least one of its neighbors, and deletion never increases remaining degrees.
 
 \lbl{No branch} We have \(p\le3\). Removing the \(p\) nonlight vertices leaves \(J\) with at most \(2+p\) components. A spanning forest of \(J\) has at least \(q-2-p\) edges (still valid when \(q=0\), since \(q-2-p<0\)). By (3),
 \[
@@ -281,7 +292,7 @@ For every surviving core, \(u_i\) is zero or one. A box prescribes the \(u_i\) a
  3 &[0,\infty]&0&1715&
 \end{array}
 \]
-For each of the four core shapes with \(2\le s\le9\), take the Cartesian product of these choices. Sum the listed costs and add \(625\) per edge of a spanning forest of \(J\). Discard a box if the total is at least \(1716\) for odd \(s+\sum u_i\) or \(3432\) for even \(s+\sum u_i\), by (3). Set aside the bare triangle and the two-vertex cores with no direct leaves, which are double suns. This gives 95 starting boxes, allowing repetitions up to isomorphism.
+For each of the four core shapes with \(2\le s\le9\), take the Cartesian product of these choices. Sum the listed costs and add \(625\) per edge of a spanning forest of \(J\). Discard a box if the total is at least \(1716\) for odd \(s+\sum u_i\) or \(3432\) for even \(s+\sum u_i\), by (3). Set aside the bare triangle and the two-vertex cores with no direct leaves, which are double suns. To fix the enumeration, take one labeled representative per shape and size, distinguishing tail length and using sorted positive arm lengths for the three-path shape. Retain all ordered decorations. This gives 95 starting boxes, allowing repetitions up to isomorphism.
 
 \sub{The comparison matrix}
 Return to ordinary energy units. Set \(l_i=k_i+u_i+a_i\) and
@@ -294,11 +305,17 @@ Return to ordinary energy units. Set \(l_i=k_i+u_i+a_i\) and
 Define a real symmetric \(L\times L\) matrix \(Y\), \(L=3s+\sum u_i\), with zero diagonal. Give core edges weight \(1/\sqrt{l_i l_j}\), direct leaf edges weight \(1/\sqrt{l_i}\), and at every vertex include one arm with successive weights \(\sqrt{f_i/2}\), \(1/\sqrt2\). All other entries vanish.
 
 \lbl{Domination} Every compressed graph in this box satisfies \(\tn{C/\sqrt2}\le\tn Y\).
-To prove this, treat \(x_i=1/\sqrt{d_i}\) and \(y_i=\sqrt{m_i/d_i}\) as independent variables. Since \(H\) is simple (no self-loops), every core edge weight \(x_ix_j\) joins distinct vertices \(i\ne j\); leaf edges have weight \(x_i\), first arm edges \(y_i/\sqrt2\), and internal arm edges \(1/\sqrt2\). Thus the matrix is affine in each single variable when the others are fixed, so its trace norm is convex in each variable separately. It is also even in each variable: negating \(y_i\) amounts to conjugating by a diagonal sign change on both arm vertices (preserving the internal arm edge and flipping only the center-to-arm edge), while negating \(x_i\) changes the signs on the center and both arm vertices, leaving its direct leaf unchanged (flipping core and leaf edges at \(i\) while preserving both arm edges). Any even convex function \(f\) is nondecreasing on \([0,\infty)\), since for \(0\le a\le b\) with \(b>0\) we have \(f(a)\le\frac{b+a}{2b}f(b)+\frac{b-a}{2b}f(-b)=f(b)\). Since \(x_i\le1/\sqrt{l_i}\) and \(y_i\le\sqrt{f_i}\) (because \(m\mapsto m/(k_i+u_i+m)\) is increasing), substituting the separate upper endpoints gives \(Y\), even if the endpoints cannot be attained together.
+For a direct proof put \(x_i=1/\sqrt{d_i}, y_i=\sqrt{m_i/d_i}\), and let \(X_i=1/\sqrt{l_i}\), \(Y_i=\sqrt{f_i}\). Thus \(0<x_i\le X_i\) and \(0\le y_i\le Y_i\). Choose mutually independent random signs \(\alpha_i,\beta_i\) of means \(x_i/X_i,y_i/Y_i\), respectively, taking \(\beta_i=1\) when \(Y_i=0\). Such a sign of mean \(a\) takes value \(+1\) with probability \((1+a)/2\).
+
+Let \(Q\) be diagonal with entries \(\alpha_i\) on the centers, \(\alpha_i\beta_i\) on both vertices of each arm, and \(1\) on the direct leaves. Then \(\mathbb E[QYQ]=C/\sqrt2\). Indeed the core weights become \(x_ix_j\) in expectation by independence at distinct endpoints, the leaf weights become \(x_i\), and the arm weights become \(y_i/\sqrt2,1/\sqrt2\). Convexity and orthogonal invariance give
+\[
+ \tn{C/\sqrt2}=\tn{\mathbb E[QYQ]}\le\mathbb E\tn{QYQ}=\tn Y .
+\]
+This argument also works for infinite upper endpoints and fictitious arms.
 
 \newpage
 \heading{7. Certified comparisons}
-Let \(U\) be the comparison threshold in ordinary units for the compressed matrix.
+Since \(L-n=2\sum_i(1-m_i)\), the parity of \(L\) fixes that of \(n\). Let \(U\) be the comparison threshold in ordinary units for the compressed matrix.
 For odd \(L\) put \(U=2+(L-3)/\sqrt2\). For even \(L\) put
 \[
  U=\begin{cases}
@@ -341,7 +358,7 @@ All entries of \(Y\) have magnitude at most one (core \(1/\sqrt{l_il_j}\le1\), l
 Summing the smaller and larger of \(|x_j|\), \(|x_j+1|\) gives lower and upper bounds on \(T\tn Y\). Consecutive integers cannot straddle zero strictly. For a rational \(r\ge0\) the integer square root of \(\lfloor T^2 r\rfloor\) encloses \(T\sqrt r\) between that integer and the next. In (6) all square-root coefficients are nonnegative. For the nested radical bound \(\sqrt v\) first, then the outer root. Every comparison uses disjoint intervals.
 
 \sub{Results of the exhaustive check}
-The columns count boxes, not individual graphs. An internal node is partitioned into two children. Every terminal node satisfies (6).
+The columns count boxes, each potentially covering infinitely many graphs. An internal node is partitioned into two children. Every terminal node satisfies (6).
 \[
 \begin{array}{l|r|r|r|r}
  \text{Core}&\text{Starting}&\text{Split}&\text{Terminal}&\text{All nodes}\\\hline
@@ -388,10 +405,29 @@ Sylvester's law of inertia gives precisely the count of \(T\lambda_j(Y)>x\). Aft
 \[
  |t|F-\operatorname{sgn}(t)\,vv^{\mathsf T},
 \]
-a positive multiple of the Schur complement. If all diagonals vanish, adding one basis vector to another along a nonzero off-diagonal gives a nonzero pivot, unless the matrix is zero. The second program checks both endpoints of every bracket using 10,632 inertia calculations across the 461 nodes. This second check tests the computations, not the validity of the analytic arguments.
+a positive multiple of the Schur complement. If all diagonals vanish, adding one basis vector to another along a nonzero off-diagonal gives a nonzero pivot, unless the matrix is zero. The second program checks both endpoints of every bracket using 10,632 inertia calculations across the 461 nodes. The analytic reduction requires separate review.
 
-\sub{Additional verification artifacts}
-The companion repository includes \file{audit.py} (hardened with CSV schema validation, exact target-rounding checks, explicit \(g''(c_{\max})<0\) checks, split lower-bound guards \(a\le\mathrm{cut}\), and the tied Node 40/81 assertion), \file{full\_sturm\_all461.py} (independent square-free integer Sturm chains and \(2\times2\)-block congruence checks across all 461 nodes / 10,632 endpoints), \file{VerifyRandic.cs} (run via \file{Verify-Randic.ps1}, certifying the scalar inequalities at \(10^{-30}\) precision, all 10,632 exact \file{BigInteger} Sylvester inertia counts, and 1,896 Faddeev--LeVerrier/Descartes cross-checks across 83 nodes without Python), \file{enum\_s89.py} (exhaustive \(s=8,9\) shape and common-neighbor checks), \file{challenge.py} (adversarial weaker-assumption box check, order 2--8 atlas, and stress families using NumPy and NetworkX), and two Lean 4.19 modules (\file{RandicAnalytic.lean} and \file{RandicAnalyticExtended.lean}) covering 34 core algebraic, monotonicity, concavity, convexity, Schur-block, sign-flip, and parity lemmas. None of these substitute for an external referee reading the analytic argument or a full-Mathlib end-to-end formalization.
+
+
+
+\sub{What the checks establish}
+The two programs share the analytic reduction. The certificate records actual subdivisions, so no assumption about convergence of a splitting heuristic is needed. At every split, the two children partition the parent into disjoint integer ranges with no omitted endpoint. Induction from the terminal nodes proves coverage even for an unbounded root box.
+
+\newpage
+\heading{10. Verification notes for v1.1.0}
+This copy revises the \href{https://zenodo.org/records/25460175}{v1.0.1 archive}. The theorem, normalization, starting boxes, and all 461 rows of the certificate are unchanged.
+
+\sub{Two checks on the benchmark}
+\lbl{Order six} The graph \(D_{1,1}\) is \(P_6\). Its random-walk matrix is similar to \(R\), with eigenvectors \((\cos(jk\pi/5))_{j=0}^5\) for \(k=0,\ldots,5\), by the cosine addition formula at interior vertices and reflection at the ends. The six distinct eigenvalues are \(\cos(k\pi/5)\), giving
+\[
+ \RE(P_6)=2+2(\cos(\pi/5)+\cos(2\pi/5))=2+\sqrt5 .
+\]
+This agrees with (1). The \(p=q\) display on page 4 of \href{https://arxiv.org/pdf/1811.08776v1}{[2], arXiv v1} evaluates to \(\sqrt5\) at \(n=6\). We use the graph definition and the derivation in Section 1.
+
+\lbl{Directed rounding} For the separate one-vertex-core comparisons in Section 4, the ordinary-unit threshold is \((4-\D(D_{p,q}))/\sqrt2\). Thus the coefficient of \(1/\sqrt2\) in Section 7 is \(4-6=-2\). If \(a\le1/\sqrt2\le b\), use \(-2b\) in the lower bound and \(-2a\) in the upper bound. The revised C\# verifier corrects this sign issue in v1.0.1. The Python audit already orders the endpoints. Every box in Section 7 has \(L\ge6\).
+
+\sub{Scope of supplementary checks}
+The revised C\# verifier checks inertia and Faddeev--LeVerrier with Descartes' rule at all 10,632 endpoints. In v1.0.1 the latter covered 1,896 endpoints on 83 nodes. The Sturm and block-congruence program checks the spectral brackets using a shared matrix construction. It does not reconstruct the subdivision tree. Lean replays all 461 nodes using \file{native\_decide}, which trusts the compiler. The build reports axiom dependencies for 93 selected declarations, including the original 34. The partial formalization includes the determinant integral and the forest estimate for normalized rows. The graph reduction, spectral interpretation of the numerical counts and final theorem remain open in Lean. See \file{STATUS.md} for details.
 
 \sub{References}
 {\small

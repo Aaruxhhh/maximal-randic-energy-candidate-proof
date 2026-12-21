@@ -1,73 +1,67 @@
-# Candidate Proof: Maximal Randić Energy of Connected Graphs
+# Maximal Randić energy of connected graphs
 
-> **Status & Disclosure:** This is an **AI-generated candidate computer-assisted proof**, **not** an externally peer-reviewed or fully formalized proof. It was produced via prompted AI workflows and audited across five independent exact-arithmetic verification routes plus 34 partial Lean 4 lemmas. The curator (`Aarush Rawal`, ORCID: `0009-0006-0951-9644`) is not a mathematician and releases this repository openly so specialists can verify, formalize, or refute it.
->
-> **DOI:** [10.5281/zenodo.25460175](https://doi.org/10.5281/zenodo.25460175)
+Which connected graph on a fixed number of vertices maximizes Randić energy? This candidate computer-assisted proof addresses [Conjecture 2 of Allem, Molina and Pastine](https://arxiv.org/abs/1811.08776), attributed to Gutman, Furtula and Bozkurt. It proposes the sun at odd orders and the balanced double sun at even orders, with the triangle also attaining equality at order three.
 
-## Target Conjecture
+[Read the manuscript](randic-proof.pdf) · [Lean verification status](STATUS.md) · [Build log](run.log) · [Zenodo version history](https://doi.org/10.5281/zenodo.25460174)
 
-Conjecture 2 of Allem, Molina, and Pastine, [*Short note on Randić energy*](https://arxiv.org/abs/1811.08776) (*MATCH Commun. Math. Comput. Chem.* **82** (2019), 515–528), attributed to Gutman, Furtula, and Bozkurt (*Linear Algebra Appl.* **442** (2014), 50–57):
+## Version 1.1.0
 
-For every finite simple connected graph $G$ on $n \ge 1$ vertices, let $R$ be its Randić matrix ($R_{vw} = 1/\sqrt{d_v d_w}$ on edges, $0$ otherwise; $R=(0)$ for $n=1$) and $\mathcal{E}(G) = \lVert R\rVert_* = \sum_j |\lambda_j(R)|$:
-- If $n = 2p + 1$ (odd): $\mathcal{E}(G) \le \mathcal{E}(S_p)$ (the sun graph).
-- If $n = 2p + 2q + 2$ with $|p - q| \le 1$ (even): $\mathcal{E}(G) \le \mathcal{E}(D_{p,q})$ (the balanced double sun).
-- Equality holds only for those graphs up to isomorphism, except at $n = 3$, where $K_3$ ties $S_1 = P_3$.
+The manuscript reduces the problem to a finite collection of interval comparisons. The certificate contains 95 starting boxes, 183 subdivisions and 278 terminal boxes. Of the terminal boxes, 149 cover unbounded intervals.
 
-## Files
+- Lean 4 replays all 461 nodes and checks 10,632 distinct endpoint queries counted across the rows. The concrete computation uses `native_decide` and trusts Lean's compiler.
+- The formalization includes the determinant integral, the forest inequality for normalized rows and several graph and matrix estimates. The [axiom report](run.log) covers 93 selected declarations, including the 34 previously supplied.
+- The [v1.0.1 audit](REVIEW.md) explains the corrected C# rounding at orders 6, 8 and 10. The additional C# polynomial check now covers all 461 nodes.
 
-| File | Role | Dependencies |
-|---|---|---|
-| `randic-proof.tex` | Full editable LaTeX source of the candidate proof (compile on Overleaf or with `tectonic randic-proof.tex` to produce `randic-proof.pdf`). | TeX / Overleaf |
-| `cases.csv` | 461-node certified proof tree (`95` starting boxes, `183` splits, `278` terminal boxes, `149` unbounded; tied min gap `3988 / 268435456` at Nodes `40` and `81`). SHA-256: `C408D4A5924D7400B5699A5AFCB7C2A8EAB67AD43ADBF2BA694F6BA0728FB024`. | Data |
-| `verify.py` | Regenerates `cases.csv` using rational diagonal similarity, Newton identities, Descartes' rule, bisection at $T = 2^{28}$, and `isqrt`. | Python 3.10+ (stdlib) |
-| `audit.py` | Hardened independent verifier: CSV schema validation, exact target rounding, rational enclosures ($P = 10^{15}$), `g''(c_max) < 0`, starting-box coverage + `a <= cut` partitions, Node `40`/`81` tie check, and `10,632` exact Sylvester inertia checks. | Python 3.10+ (stdlib) |
-| `full_sturm_all461.py` | Independent verification of all `461` nodes / `10,632` endpoint queries via square-free integer Sturm chains and `2x2`-block congruence. | Python 3.10+ (stdlib) |
-| `VerifyRandic.cs` / `Verify-Randic.ps1` | From-scratch portable C# 5 verifier (`BigInteger`): scalar inequalities at $10^{-30}$, schema/coverage, `10,632` exact Sylvester inertia checks, and `1,896` Faddeev–LeVerrier + Descartes cross-checks across `83` nodes. | Windows .NET Framework `csc.exe` |
-| `RandicAnalytic.lean` | 20 Lean 4.19.0 theorems covering scalar bounds, double-sun monotonicity & balance, common-neighbor gains, cubic concavity, all 27 `(d, k, m)` pairs for `u=1`, one-vertex core, `k >= 4` exclusion, `s <= 9`, even-convex monotonicity, and rational similarity edge identities. | Lean 4.19.0 + Mathlib v4.19.0 |
-| `RandicAnalyticExtended.lean` | 14 additional Lean 4.19.0 theorems (balance uniqueness, `d`/`u` monotonicity, `f_i = 0` similarity, `2x2` Schur & `4x4` `W_i`, imaginary cross-term cancellation, `D_x`/`D_y` sign flips, handshaking, parity, Descartes gap lemma). | Lean 4.19.0 + Mathlib v4.19.0 |
-| `enum_s89.py` | Exhaustive check of `s = 8, 9` trees and `Delta <= 3` unicyclic graphs against the 4 core shapes and common-neighbor bounds. | Python 3.10+, `networkx` |
-| `challenge.py` | Adversarial check using exact integer Weyl/dual witness bounds (`broad`, `atlas` for `n <= 8`, and `stress` families including trees `n = 9..15`). | Python 3.10+, `numpy`, `networkx` |
+**Review status.** This is an unrefereed research draft. The Lean formalization is partial. The graph reduction, spectral interpretation of the root counts and final theorem still require formal proof. Aarush Rawal curated the AI-generated argument and code.
 
-## Reproduction
+## Lean 4
 
-### 1. Core exact-arithmetic checks (Python stdlib only)
-```bash
+See [setup and reproduction](LEAN.md) and [the open theorem statement](RandicTarget.lean). The build treats warnings as errors. Its Python launcher compiles the Lean sources in a fresh directory.
+
+## Reproduce the main check
+
+Use Python 3.10+ in this directory. These commands require only the standard library. The generator rewrites cases.csv, so use a working copy for regeneration.
+
+```
 python -I audit.py
 python -I verify.py
 python -I audit.py
 python -I full_sturm_all461.py
+python -I regressions.py
 ```
 
-### 2. Independent C# exact-arithmetic check (Windows, no Python needed)
+The certificate has 95 initial boxes, 183 splits and 278 terminal boxes, including 149 unbounded ones. The minimum scaled margin is 3988 at nodes 40 and 81. The SHA-256 digest is C408D4A5924D7400B5699A5AFCB7C2A8EAB67AD43ADBF2BA694F6BA0728FB024.
+
+| File | Scope |
+|---|---|
+| verify.py | Generates the boxes, subdivisions and comparisons by Newton identities and Descartes' rule. |
+| audit.py | Reconstructs the starting boxes, proves coverage of each split, checks scalar bounds, and verifies all spectral brackets, thresholds and margins via inertia and rational enclosures. |
+| full_sturm_all461.py | Verifies all 10,632 endpoint counts with Sturm chains and a second inertia calculation using block pivots. Shares its matrix construction between the two counts. |
+| VerifyRandic.cs | Rechecks coverage and comparisons with exact inertia. This revision also compares the polynomial counts at all 10,632 endpoints. |
+| regressions.py | Tries 12 certificate corruptions. With --csharp it also tests three C# intervals against tighter rational enclosures. |
+
+On Windows with the .NET Framework C# compiler, use PowerShell in this directory.
+
 ```powershell
-powershell -ExecutionPolicy Bypass -File Verify-Randic.ps1
+.\Verify-Randic.ps1
+python -I regressions.py --csharp
 ```
 
-### 3. Optional adversarial graph checks
-```bash
-pip install numpy networkx
+The regression test also accepts an explicit path to a trusted earlier VerifyRandic.cs instead of --csharp. The v1.0.1 file should fail this test. The Python audit is sufficient to reproduce the certificate without compiling C#.
+
+## Additional tests
+
+With NumPy and NetworkX installed, run the following without Python optimization flags.
+
+```
 python enum_s89.py
 python challenge.py all
 ```
 
-### 4. Partial Lean 4.19.0 check
-Requires Lean 4.19.0 and Mathlib v4.19.0 (the local script expects `%LOCALAPPDATA%\WilsonLean419`; adjust paths if using a different Lean setup):
-```powershell
-powershell -ExecutionPolicy Bypass -File Verify-RandicLean.ps1
-```
+The broad test skips the fine cost table and forest pruning in the finite stage. It still uses the structural bounds from the manuscript. The atlas and stress checks use full graph matrices. See REVIEW.md for details.
 
-### 5. Build the PDF
-Upload `randic-proof.tex` to [Overleaf](https://www.overleaf.com/) and compile, or run locally:
-```bash
-tectonic randic-proof.tex
-```
-
-## What Is Verified vs. What Still Needs Review
-
-- **Independently checked across 5 exact algorithms (all 461 nodes, 10,632 endpoints):** Newton + Descartes (`verify.py`), Sylvester Schur-complement inertia (`audit.py`, `VerifyRandic.cs`), Faddeev–LeVerrier + Descartes (`VerifyRandic.cs`, 83 nodes), square-free integer Sturm chains (`full_sturm_all461.py`), and `2x2`-hyperbolic block congruence (`full_sturm_all461.py`).
-- **Formally verified in Lean 4 (34 theorems, zero `sorry`, standard axioms only):** algebraic, scalar, concavity, monotonicity, Schur-block, sign-flip, and parity lemmas from Sections 1 and 3–7.
-- **NOT yet in Lean / still needs human refereeing:** Section 2 (determinant-integral formula, complex-symmetric Schur complement, Hadamard's inequality, Gram–Schmidt along a forest, integrability as $x \to \infty$), the `SimpleGraph` arm-stripping / 4-shape reduction, matrix-level convexity of trace norm, and the full 461-node finite certificate connected to the spectral theorem.
+To rebuild the manuscript, run `tectonic randic-proof.tex`.
 
 ## License
 
-Dual-licensed: **MIT License** for all code (`.py`, `.cs`, `.ps1`, `.lean`) and **CC BY 4.0** for the manuscript (`randic-proof.tex` / compiled `randic-proof.pdf`). See `LICENSE`.
+The code and certificate use the MIT license. The manuscript and documentation use CC BY 4.0. See [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 """Exhaustive square-free Sturm sequence AND 2x2-block Fraction congruence verification
 across ALL 461 nodes and ALL 10,632 endpoint queries of cases.csv.
-Also verifies the exact isomorphism/multiset match with from-scratch tree generation.
+This checks spectral brackets only. Use audit.py for tree coverage and thresholds.
 """
 import csv
 import time
@@ -8,6 +8,9 @@ from ast import literal_eval
 from fractions import Fraction
 from math import gcd, lcm
 from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError('Assertions required. Run without -O or -OO.')
 
 T = 1 << 28
 CSV_PATH = Path(__file__).with_name("cases.csv")
@@ -284,6 +287,7 @@ def main():
         # Integer pencil
         mult = lcm(*(v.denominator for v in H0))
         Hint = [int(v * mult) for v in H0]
+        assert all(mult % w.denominator == 0 for row in W for w in row)
         Wint = [[T * int(W[i][j] * mult) for j in range(L)] for i in range(L)]
         # Build square-free Sturm decomposition
         P = charpoly_int_scaled(H0, W)
