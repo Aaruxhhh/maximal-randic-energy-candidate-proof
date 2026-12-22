@@ -1,6 +1,6 @@
 # Maximal Randić energy of connected graphs
 
-**v2.1.0 · local preprint · Lean 4.19.0**
+**v2.1.0 · preprint · Lean 4.19.0**
 
 [Five-page reader’s guide](docs/readers-guide.pdf) · [Paper](randic-proof.pdf) · [Reproduction](LEAN.md) · [Build report](verification/build.json)
 
@@ -46,7 +46,7 @@ With Python 3.10+, Git, Lean 4.19.0 and the pinned compiled mathlib checkout, ru
 python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 4 --report local-result.json
 ```
 
-The verifier builds 95 modules in an empty directory, checks the type of the final proof and compares 121 axiom reports with a [fixed list](verification/claims.txt). See [setup](LEAN.md), the [transcript](verification/full-build.log) and the [Windows and Linux workflow](.github/workflows/verify.yml). This local revision has no hosted CI results.
+The verifier builds 95 modules in an empty directory, checks the type of the final proof and compares 121 axiom reports with a [fixed list](verification/claims.txt). See [setup](LEAN.md), the [transcript](verification/full-build.log) and the [Windows and Linux workflow](.github/workflows/verify.yml). The included build evidence comes from Windows. [GitHub Actions](https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof/actions/workflows/verify.yml) lists hosted runs separately.
 
 The finite proof uses native evaluation. The final theorem depends on `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`. Verification relies on the compiler, runtime and imported libraries. Independent mathematical review is pending. No claim of priority is made.
 
@@ -60,6 +60,8 @@ That’s what got me interested in Lean. I kept asking what could go wrong, espe
 
 ## Citation and license
 
-This local revision has no DOI of its own. The previous archived release is [v2.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25520523). Cite the version you actually used.
+Aarush Rawal. *Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture*. Preprint, v2.1.0.
+
+[Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25460174) · [Previous release, v2.0.0](https://doi.org/10.5281/zenodo.25520523)
 
 [Citation metadata](CITATION.cff) · [Changes](CHANGELOG.md) · [Manuscript and guide CC BY 4.0, code MIT](LICENSE)

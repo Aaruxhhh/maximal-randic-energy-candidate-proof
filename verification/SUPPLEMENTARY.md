@@ -22,4 +22,4 @@ The historical root-bracket calculation and the Gram proof use different witness
 
 Lean verifies a formal proposition with the axioms listed in the report. Native evaluation relies on Lean's compiler and runtime. The checkout checks identify dependency sources but do not authenticate prebuilt objects. The Python tests check input integrity and report handling. They do not implement a second kernel.
 
-This is a local project audit. No hosted runner has been triggered and no outside referee has signed off. See [reproduction instructions](../LEAN.md) and the [statement audit](../docs/STATEMENT-AUDIT.md).
+These results come from the local Windows build. Independent review is pending. See [reproduction instructions](../LEAN.md) and the [statement audit](../docs/STATEMENT-AUDIT.md).

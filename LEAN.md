@@ -1,6 +1,6 @@
 # Reproducing v2.1.0
 
-The included [transcript](verification/full-build.log) comes from a local Windows run. The [JSON report](verification/build.json) gives the exact environment, dependency revisions, module digests, wall times, per-process memory samples and each axiom set. A GitHub Actions configuration is included for Windows and Linux. It has not run on hosted infrastructure for this unpublished revision.
+The included [transcript](verification/full-build.log) comes from a local Windows run. The [JSON report](verification/build.json) gives the exact environment, dependency revisions, module digests, wall times, per-process memory samples and each axiom set. The [workflow](.github/workflows/verify.yml) defines separate Windows and Linux jobs. Check the [run history](https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof/actions/workflows/verify.yml) for the commit you are reviewing.
 
 ## Check an extracted download
 

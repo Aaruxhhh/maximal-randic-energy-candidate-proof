@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Local preprint v2.1.0. Cite this version by author, title and version. No DOI has been assigned."
+message: "Cite the preprint by author, title and version. Use the Zenodo DOI for the version you consulted."
 title: "Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture"
 version: "2.1.0"
 authors:

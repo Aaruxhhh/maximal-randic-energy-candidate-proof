@@ -1,6 +1,6 @@
-# v2.1.0 · Local release candidate
+# v2.1.0 · Equality cases, tree corollaries and stronger verification
 
-Combines the proposed maintenance and mathematical updates in a single revision. No separate v2.0.1 was published. No new DOI has been assigned.
+This version adds formal proofs of the full equality classification and the tree corollaries. The original conjecture statement and energy definition are unchanged from [v2.0.0](https://doi.org/10.5281/zenodo.25520523).
 
 ## Mathematics
 
