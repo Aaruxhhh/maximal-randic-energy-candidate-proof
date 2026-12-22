@@ -24,7 +24,7 @@ jobs:
           if [[ "$RUNNER_OS" == "Windows" ]]; then
             url=https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-pc-windows-msvc.zip
             curl -fLsS "$url" -o "$RUNNER_TEMP/elan.zip"
-            unzip -q "$RUNNER_TEMP/elan.zip" -d "$RUNNER_TEMP/elan"
+            python -m zipfile -e "$RUNNER_TEMP/elan.zip" "$RUNNER_TEMP/elan"
             "$RUNNER_TEMP/elan/elan-init.exe" -y --default-toolchain none
           else
             curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
