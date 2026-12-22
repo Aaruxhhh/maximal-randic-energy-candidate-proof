@@ -1,6 +1,6 @@
 {
-  "title": "Maximal Randić Energy of Connected Graphs: A Candidate Computer-Assisted Proof of Conjecture 2 of Allem, Molina and Pastine",
-  "version": "v1.1.0",
+  "title": "Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture",
+  "version": "v2.0.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -9,13 +9,15 @@
       "orcid": "0009-0006-0951-9644"
     }
   ],
-  "description": "This preprint studies the proposed sun and balanced double sun maximizers of Randić energy among connected simple graphs. Version 1.1.0 corrects directed rounding in the C# verifier and adds partial Lean 4 proofs, including the determinant integral and a forest inequality. Lean replays all 461 certificate nodes using native_decide. The spectral interpretation of the computed root counts and the complete graph reduction remain open in Lean. The proof and code were generated with AI and curated by Aarush Rawal. The argument has not been peer reviewed. The manuscript is licensed CC BY 4.0 and the code is MIT licensed.",
+  "description": "For every finite connected simple graph, we establish the sun upper bound on Randić energy at odd order and the balanced double sun bound at even order. We characterize equality, including the order-three triangle exception. Lean 4.19.0 accepted the full theorem in a clean build of 92 project modules. The proof covers unbounded arm multiplicities using 461 finite certificate records. The finite checks use native evaluation and trust the Lean compiler and runtime through Lean.ofReduceBool. Aarush Rawal curated the AI-generated argument, code and formalization. Independent review is pending. The manuscript is licensed CC BY 4.0 and code is licensed MIT.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [
     "Randić energy",
     "spectral graph theory",
-    "computer-assisted proof",
-    "Lean 4"
+    "extremal graph theory",
+    "Lean 4",
+    "formal verification",
+    "computer-assisted proof"
   ]
 }

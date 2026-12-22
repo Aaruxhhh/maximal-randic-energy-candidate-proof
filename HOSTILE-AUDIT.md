@@ -1,0 +1,18 @@
+# Audit of the maximal Randić energy statement
+
+**Verdict.** The checked theorem implies Conjecture 2 on page 516 of [Allem, Molina and Pastine, MATCH 82 (2019)](https://match.pmf.kg.ac.rs/electronic_versions/Match82/n2/match82n2_515-528.pdf#page=2). Section 2 defines the benchmarks. The authors attribute the problem to [Gutman, Furtula and Bozkurt (2014)](https://doi.org/10.1016/j.laa.2013.06.010). I could verify the original abstract and definitions, but could not retrieve the conjecture paragraph from the 2014 full text. A [second published restatement](https://match.pmf.kg.ac.rs/electronic_versions/Match87/n3/match87n3_729-744.pdf#page=2) agrees on the extremizers and order ranges. Exact wording and intent about uniqueness in 2014 remain unconfirmed.
+
+| Attack | Result |
+|---|---|
+| Wrong matrix or energy | RandicSpectral uses the reciprocal square root of the product of the two degrees on edges, zero elsewhere, and sums absolute Hermitian eigenvalues indexed by the whole vertex type. There is no extra scaling in the conclusion. |
+| Missing graph classes | RandicTarget quantifies over every finite connected simple graph in Type. Finite labels suffice up to isomorphism. No tree, degree, core, parity-specific size cutoff or competitor assumption is imposed on the input. |
+| Vacuous benchmark sizes | HostileAudit.odd and .even directly derive the inequality given just connectedness and parity. The canonical parameters are floor(n/2) for odd n, and floor(n/4), floor((n-2)/4) for even n. HostileAudit.orders proves order and balance for every positive n. |
+| Wrong sun | In RandicTarget, none is a center, false marks the inner arm vertex and true its tip. Equal arm indices and opposite bits give the sole internal edge per arm. The double construction takes a disjoint sum and adds exactly the center edge. HostileAudit.sun_ok and .pair_ok prove connectivity. |
+| Overstated uniqueness | The upper bounds in the 2019 formulation hold. The Lean equality implications are extra. At n = 3 the triangle also attains 2, proved by HostileAudit.triangle_tie. An assertion that every maximizer is a tree at every order would be false. |
+| Hidden premise | The checked term has type Randic.MaximalRandic. The original counting-law route is bypassed by signed Gram certificates. The final axiom report lists propext, Classical.choice, Lean.ofReduceBool and Quot.sound. Native decision procedures trust the compiler and runtime. |
+
+The prior clean build transcript and the packaged and current sources agree on all 92 Lean source digests. The target and spectral definitions match v1.1.0 byte for byte. This audit compiled a separate [Lean module](HostileAudit.lean) against those project objects. See [reports](HostileAudit.log). It did not repeat the full clean build or independently implement a kernel.
+
+[An independent numerical test](replay_small_graphs.py) enumerated every labeled connected graph for orders 1 through 6, compared all eigenvalue sums within 1e-10 of the maximum with all permutations of separately constructed benchmark edge lists, and included the triangle at order three. All 27,476 graphs passed. [Output](hostile_check.log) gives order, graph count, number of labeled maximizers and numerical maximum. This diagnostic cannot establish the general result.
+
+For the separate audit, copy HostileAudit.lean to RandicHostileAudit.lean before running check.py in a disposable copy of this repository. This adds a 93rd module. Run `python replay_small_graphs.py` with NumPy to repeat the numerical enumeration. The first two lines of the historical audit log refer to the original proof archive and prior version comparison.

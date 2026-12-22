@@ -1,5 +1,4 @@
-* text=auto
-*.lean text eol=lf
-cases.csv -text
+# Preserve proof sources, certificates and transcripts byte for byte.
+* -text
 *.pdf binary
-run.log -text
+*.png binary

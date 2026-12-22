@@ -1,0 +1,13 @@
+def Randic.MaximalRandic : Prop :=
+∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+  G.Connected →
+    (∀ (p : ℕ),
+        Fintype.card V = 2 * p + 1 →
+          energy G ≤ energy (sun p) ∧ (energy G = energy (sun p) → Nonempty (G ≃g sun p) ∨ p = 1 ∧ G = ⊤)) ∧
+      ∀ (p q : ℕ),
+        Fintype.card V = 2 * p + 2 * q + 2 →
+          p ≤ q + 1 →
+            q ≤ p + 1 →
+              energy G ≤ energy (doubleSun p q) ∧ (energy G = energy (doubleSun p q) → Nonempty (G ≃g doubleSun p q))
+Randic.maximal_randic : MaximalRandic
+'Randic.maximal_randic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

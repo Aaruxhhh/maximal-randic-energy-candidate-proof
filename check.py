@@ -5,8 +5,11 @@ Run python -I check.py with the local Windows installation or
 python -I check.py --mathlib PATH --lean PATH in another environment.
 """
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 import argparse
+import graphlib
+import sys
+sys.stdout.reconfigure(encoding='utf8')
 import hashlib
 import os
 import re
@@ -41,15 +44,16 @@ version = subprocess.check_output([str(lean),"--version"],env=env,text=True).str
 check("version 4.19.0," in version, version)
 print(version,flush=True)
 print("Certificate SHA256",csvHash,flush=True)
+for name,expected_hash in [
+    ("RandicTarget.lean","63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204"),
+    ("gram.txt","7a0a264e6c80b10af174eae144a5720e75fa4b826baa72d3e94790f1d9679e2c"),
+    ("extensions.txt","ccbb378e67ab2412d894f434fb6acfa9f369b2e616f48dc0ce2863198f0e15c0")]:
+    check(digest(base/name)==expected_hash,"Unexpected bytes in "+name)
+    print(name,expected_hash,flush=True)
 
-groups = [
-  ["RandicBoxes","RandicArithmetic","RandicReplay","RandicCertificate","RandicTests","RandicBounds"],
-  ["RandicAnalytic","RandicReduction","RandicAnalyticExtended","RandicCommon","RandicForest"],
-  ["RandicSpectral","RandicIntegral","RandicDeterminant","RandicTarget"]
-]
 with tempfile.TemporaryDirectory(prefix="RandicLean-") as tmp:
     work = Path(tmp)
-    for f in [*base.glob("Randic*.lean"),base / "cases.csv"]:
+    for f in [*base.glob("Randic*.lean"),base / "cases.csv",base / "gram.txt",base / "extensions.txt"]:
         shutil.copyfile(f,work/f.name)
     deps = [d / ".lake/build/lib/lean" for d in sorted((ml / ".lake/packages").iterdir()) if d.is_dir()]
     env["LEAN_PATH"] = os.pathsep.join(map(str,[work,ml / ".lake/build/lib/lean",*deps]))
@@ -61,12 +65,20 @@ with tempfile.TemporaryDirectory(prefix="RandicLean-") as tmp:
         check("sorryAx" not in result.stdout, result.stdout)
         print("Accepted",name,digest(work/(name+".lean")),flush=True)
         return result.stdout
-    def build(names):
-        for name in names:
-            compile_module(name)
+    deps = {p.stem:re.findall(r"^import (Randic\w+)", p.read_text(encoding="utf8"),re.M)
+            for p in work.glob("Randic*.lean") if p.stem!="RandicCheck"}
+    order = graphlib.TopologicalSorter(deps)
+    order.prepare()
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        list(pool.map(build,groups))
-        list(pool.map(compile_module, ["RandicBridge","RandicComplex"]))
+        pending = {}
+        while order.is_active():
+            for name in order.get_ready():
+                pending[pool.submit(compile_module,name)] = name
+            completed,_ = wait(pending,return_when=FIRST_COMPLETED)
+            for job in completed:
+                job.result()
+                order.done(pending.pop(job))
+
     final = compile_module("RandicCheck")
     claims = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", final)
     expected = re.findall(r"^#print axioms (\S+)",(work/"RandicCheck.lean").read_text(encoding="utf8"),re.M)
@@ -80,4 +92,6 @@ with tempfile.TemporaryDirectory(prefix="RandicLean-") as tmp:
     check(len([n for n in expected if n.startswith(("RandicAnalytic.","RandicRefExtended."))])==34,"original list changed")
     print(final.strip())
     print("Checked",len(expected),"axiom reports. Compiler-trusting results:",", ".join(native))
-    print("Open proposition: Randic.MaximalRandic. No end-to-end proof.")
+    check("Randic.maximal_randic" in expected,"Missing final theorem report")
+    print("Verified Randic.maximal_randic : Randic.MaximalRandic")
+

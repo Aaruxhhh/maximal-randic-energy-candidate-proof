@@ -1,0 +1,6 @@
+'HostileAudit.odd' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'HostileAudit.even' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'HostileAudit.sun_ok' depends on axioms: [propext]
+'HostileAudit.pair_ok' depends on axioms: [propext]
+'HostileAudit.triangle_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HostileAudit.orders' depends on axioms: [propext, Classical.choice, Quot.sound]

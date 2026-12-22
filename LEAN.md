@@ -1,43 +1,34 @@
-# Maximal Randić energy in Lean 4.19
+# Maximal Randić energy in Lean 4.19.0
 
-**Partial formalization.** The graph theorem and the uniqueness clause remain open in this package. The definition Randic.MaximalRandic in RandicTarget.lean gives the exact goal. A successful run proves the declarations listed in RandicCheck.lean. The command #check applied to the goal checks its type only.
+Lean accepts `Randic.maximal_randic : Randic.MaximalRandic` in [RandicComplete.lean](RandicComplete.lean). [RandicTarget.lean](RandicTarget.lean) is byte-for-byte identical to the target in v1.1.0. The comment about an open proposition in that file describes the earlier state of the project. The proof is in a separate module.
 
-The original two modules and cases.csv come from [the v1.0.1 archive](https://zenodo.org/records/25460175). Their contents are unchanged. See LICENSE for the original terms.
+## Statement
+
+For a finite connected simple graph, the Randić matrix has entry `1 / √(deg i · deg j)` on an edge and zero otherwise. Its energy is the sum of absolute eigenvalues, counted with multiplicity. See [RandicSpectral.lean](RandicSpectral.lean).
+
+* At order `2p + 1`, the energy is bounded by that of the sun with p two-edge arms. Equality requires an isomorphism to this sun, with one additional possibility at order three, the complete graph.
+* At order `2p + 2q + 2`, where p and q differ by at most one, the energy is bounded by that of the double sun with p and q two-edge arms. Equality requires an isomorphism to this double sun.
+
+There are no restrictions on cycles or on the number of arms. The target uses finite vertex types in Lean's `Type`. It includes both the upper bounds and the equality implications. [RandicCheck.lean](RandicCheck.lean) checks a proof term at that exact type and reports the dependencies of the final theorem and selected intermediate results.
 
 ## Reproduction
 
-The tested configuration uses Lean 4.19.0 and Mathlib v4.19.0. The supplied lean-toolchain records the compiler version. The launcher uses only the Python standard library, invokes Lean directly, and has no role in generating boxes, constructing matrices or deciding comparisons.
+The tested environment uses Lean 4.19.0 and mathlib v4.19.0, commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. Use Python 3.10 or later and a matching compiled mathlib checkout. To prepare mathlib, run `lake exe cache get` in that checkout with the matching Lean toolchain.
 
-On the original Windows machine, run the following from this directory.
-
-```
-python -I check.py
-```
-
-Elsewhere, prepare a Mathlib checkout at v4.19.0 with its matching dependencies and compiled modules. The following command from that checkout can fetch the needed official cache.
+In the extracted project directory, run
 
 ```
-lake exe cache get Mathlib.LinearAlgebra.Matrix.Spectrum Mathlib.LinearAlgebra.Matrix.PosDef Mathlib.LinearAlgebra.Matrix.Block Mathlib.Combinatorics.SimpleGraph.Path Mathlib.Combinatorics.SimpleGraph.DegreeSum Mathlib.Analysis.SpecialFunctions.Integrals Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Algebra.Order.Field.Rat
+python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 4
 ```
 
-Then run the following from the directory holding LEAN.md, substituting the absolute paths to Mathlib and Lean. Use the actual 4.19.0 executable. The optional --jobs 1 setting lowers peak memory.
+Use the path to the actual Lean executable. On the original Windows installation the paths default to the local WilsonLean419 environment, so `python -I check.py --jobs 4` suffices. Reduce the job count on memory-constrained systems. Preserve file bytes when copying the project. The launcher verifies SHA-256 digests of the original target and all three data files, creates an empty temporary directory, and compiles the Lean sources in dependency order with warnings treated as errors. It then audits the reports emitted by Lean. It requires no Python numerical libraries.
 
-```
-python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 1
-```
+The expected final line is `Verified Randic.maximal_randic : Randic.MaximalRandic`. See [the build transcript](full-build.log), [the final theorem output](RandicComplete.log), and [the proof map](STATUS.md).
 
-The launcher checks the SHA-256 of cases.csv, copies sources into a new temporary directory, compiles in dependency order with warnings treated as errors, imports the modules together and audits the reported axioms. It does not reuse local project object files. The Mathlib build and Lean installation are trusted inputs. The captured output is in run.log.
+## Trust and provenance
 
-## How the certificate is checked
+The final axiom report contains `propext`, `Classical.choice`, `Lean.ofReduceBool`, and `Quot.sound`. The finite computations use `native_decide`, so verification also trusts Lean's compiler and runtime. The analytic cost theorem and the global deficit theorem use only the three standard logical axioms. The proof uses no placeholders or project-specific axioms.
 
-1. RandicBoxes.lean generates paths, cycles, three-arm cores and cycles with a tail at sizes 2 to 9. It applies the cost table and counts the spanning-forest edges by component merging. The 95 initial boxes are generated in Lean. The theorem divide_covers handles arbitrary natural arm counts with no cutoff.
-2. RandicArithmetic.lean constructs the rational directed matrix from a box, clears denominators, uses traces of integer powers to compute Newton coefficients and checks all proposed eigenvalue brackets by shifted sign variations. It checks square-root brackets by integer inequalities. Only the list of proposed root endpoints is extracted as numerical input. The full canonical row, including the shape, intervals, answer, bounds and root list, must agree with the supplied text.
-3. RandicReplay.lean checks the partition tree and proves that successful replay covers every assignment in every starting box. RandicCertificate.lean reads the CSV at compile time. The header and whitespace around rows are ignored by the Lean parser. The launcher also checks the exact bytes.
-4. RandicTests.lean counts the 10,632 distinct endpoint queries summed over rows, checks the per-shape counts and tests five corruptions. Repeated queries can occur where eigenvalues have multiplicity.
-5. RandicBounds.lean proves that the computed lower threshold is conservative in real arithmetic, including the nested radical. RandicBridge.lean proves how exact root counts would locate sorted real eigenvalues with multiplicity. Its CountLaw is a mathematical hypothesis. The code has no proof that the matrix polynomial and its shifted sign variations have the required spectral meaning.
+Python launches Lean and checks the transcript. Integer witness vectors and relabeling hints are inputs to Lean checkers. Their generators are outside the proof and are unnecessary for reproduction.
 
-## Trust and limitations
-
-The replay and tests use native_decide. Their proof dependencies include Lean.ofReduceBool, so they trust the compiler. The symbolic proofs such as replay_covers, matrix_limit and graph_integral have separate axiom reports. The supplied 34 selected statements use only standard axioms. No result depends on sorryAx.
-
-The arithmetic check covers all 461 rows, including the 183 subdivisions. The 278 terminal boxes include 149 with at least one infinite interval. A split is a refinement operation. A terminal box has passed a strict comparison. Validation of all rows still leaves the mathematical steps in STATUS.md.
+This local AI-assisted formalization builds on the candidate manuscript and the [original project archive](https://zenodo.org/records/25460175). It makes no claim of independent review, publication or priority. See [LICENSE](LICENSE) for the original terms.

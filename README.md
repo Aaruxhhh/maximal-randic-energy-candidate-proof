@@ -1,67 +1,42 @@
 # Maximal Randić energy of connected graphs
 
-Which connected graph on a fixed number of vertices maximizes Randić energy? This candidate computer-assisted proof addresses [Conjecture 2 of Allem, Molina and Pastine](https://arxiv.org/abs/1811.08776), attributed to Gutman, Furtula and Bozkurt. It proposes the sun at odd orders and the balanced double sun at even orders, with the triangle also attaining equality at order three.
+**v2.0.0 · Lean 4.19.0**  
+[Read the paper](randic-proof.pdf) · [Final theorem](RandicComplete.lean) · [Reproduce the build](LEAN.md) · [Verification transcript](full-build.log)
 
-[Read the manuscript](randic-proof.pdf) · [Lean verification status](STATUS.md) · [Build log](run.log) · [Zenodo v1.1.0](https://doi.org/10.5281/zenodo.25476689) | [Zenodo version history](https://doi.org/10.5281/zenodo.25460174)
+Among finite connected simple graphs of a given order, a sun maximizes Randić energy at odd order and a balanced double sun does so at even order. The maximizer is unique up to isomorphism except at order three, where the triangle ties the three-vertex path.
 
-## Version 1.1.0
+This is the sun and balanced double sun conjecture attributed to [Gutman, Furtula and Bozkurt](https://doi.org/10.1016/j.laa.2013.06.010), stated as [Conjecture 2 by Allem, Molina and Pastine](https://match.pmf.kg.ac.rs/electronic_versions/Match82/n2/match82n2_515-528.pdf#page=2).
 
-The manuscript reduces the problem to a finite collection of interval comparisons. The certificate contains 95 starting boxes, 183 subdivisions and 278 terminal boxes. Of the terminal boxes, 149 cover unbounded intervals.
+## What Lean verified
 
-- Lean 4 replays all 461 nodes and checks 10,632 distinct endpoint queries counted across the rows. The concrete computation uses `native_decide` and trusts Lean's compiler.
-- The formalization includes the determinant integral, the forest inequality for normalized rows and several graph and matrix estimates. The [axiom report](run.log) covers 93 selected declarations, including the 34 previously supplied.
-- The [v1.0.1 audit](REVIEW.md) explains the corrected C# rounding at orders 6, 8 and 10. The additional C# polynomial check now covers all 461 nodes.
-
-**Review status.** This is an unrefereed research draft. The Lean formalization is partial. The graph reduction, spectral interpretation of the root counts and final theorem still require formal proof. Aarush Rawal curated the AI-generated argument and code.
-
-## Lean 4
-
-See [setup and reproduction](LEAN.md) and [the open theorem statement](RandicTarget.lean). The build treats warnings as errors. Its Python launcher compiles the Lean sources in a fresh directory.
-
-## Reproduce the main check
-
-Use Python 3.10+ in this directory. These commands require only the standard library. The generator rewrites cases.csv, so use a working copy for regeneration.
-
-```
-python -I audit.py
-python -I verify.py
-python -I audit.py
-python -I full_sturm_all461.py
-python -I regressions.py
+```lean
+Randic.maximal_randic : Randic.MaximalRandic
 ```
 
-The certificate has 95 initial boxes, 183 splits and 278 terminal boxes, including 149 unbounded ones. The minimum scaled margin is 3988 at nodes 40 and 81. The SHA-256 digest is C408D4A5924D7400B5699A5AFCB7C2A8EAB67AD43ADBF2BA694F6BA0728FB024.
+The [target](RandicTarget.lean) and [energy definition](RandicSpectral.lean) match v1.1.0 byte for byte. A clean build compiled 92 modules and checked 106 axiom reports. The argument handles graphs with cycles and has no upper limit on graph order.
 
-| File | Scope |
-|---|---|
-| verify.py | Generates the boxes, subdivisions and comparisons by Newton identities and Descartes' rule. |
-| audit.py | Reconstructs the starting boxes, proves coverage of each split, checks scalar bounds, and verifies all spectral brackets, thresholds and margins via inertia and rational enclosures. |
-| full_sturm_all461.py | Verifies all 10,632 endpoint counts with Sturm chains and a second inertia calculation using block pivots. Shares its matrix construction between the two counts. |
-| VerifyRandic.cs | Rechecks coverage and comparisons with exact inertia. This revision also compares the polynomial counts at all 10,632 endpoints. |
-| regressions.py | Tries 12 certificate corruptions. With --csharp it also tests three C# intervals against tighter rational enclosures. |
+The finite certificate covers 95 starting boxes with 183 subdivisions and 278 terminal records. Lean proves that the subdivisions cover every admissible assignment. Signed Gram certificates establish the strict spectral bounds for the terminal boxes. [Follow the proof](STATUS.md).
 
-On Windows with the .NET Framework C# compiler, use PowerShell in this directory.
+## Reproduce
 
-```powershell
-.\Verify-Randic.ps1
-python -I regressions.py --csharp
+With Python 3.10 or newer, Lean 4.19.0 and a compiled mathlib v4.19.0 checkout, run
+
+```sh
+python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 4
 ```
 
-The regression test also accepts an explicit path to a trusted earlier VerifyRandic.cs instead of --csharp. The v1.0.1 file should fail this test. The Python audit is sufficient to reproduce the certificate without compiling C#.
+The verifier builds in an empty directory. The expected last line is `Verified Randic.maximal_randic : Randic.MaximalRandic`. See [setup instructions](LEAN.md) for details.
 
-## Additional tests
+## Trust and review
 
-With NumPy and NetworkX installed, run the following without Python optimization flags.
+The [final dependency report](RandicComplete.log) lists `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`. The finite computations use `native_decide` and trust Lean’s compiler and runtime. There are no project-specific axioms or proof placeholders.
 
-```
-python enum_s89.py
-python challenge.py all
-```
+[Additional audit](HOSTILE-AUDIT.md) · [Axiom reports](RandicCheck.log) · [Changes](CHANGELOG.md)
 
-The broad test skips the fine cost table and forest pruning in the finite stage. It still uses the structural bounds from the manuscript. The atlas and stress checks use full graph matrices. See REVIEW.md for details.
+[Aarush Rawal](https://orcid.org/0009-0006-0951-9644) curated the AI-generated argument, formalization and code. Independent review is pending. No priority claim is made. Section 12 of the manuscript discusses overlapping work.
 
-To rebuild the manuscript, run `tectonic randic-proof.tex`.
+## Citation and licensing
 
-## License
+[Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25460174) · [Citation metadata](CITATION.cff) · [License](LICENSE)
 
-The code and certificate use the MIT license. The manuscript and documentation use CC BY 4.0. See [LICENSE](LICENSE).
+The manuscript is available under CC BY 4.0 and the code under MIT. Cite the specific archived version you used.

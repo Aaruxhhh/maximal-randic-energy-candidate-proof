@@ -12,7 +12,7 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \raggedbottom
 \makeatletter
 \def\ps@note{%
-  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Version 1.1.0\enspace / \enspace computer-assisted proof}%
+  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Version 2.0.0\enspace / \enspace computer-assisted proof}%
   \def\@oddfoot{\color{ink}\sffamily\small Maximal Randić energy of connected graphs\hfil\thepage}%
   \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
@@ -30,7 +30,7 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \newcommand{\file}[1]{\texttt{#1}}
 \begin{document}
 \heading{Maximal Randić energy of connected graphs}
-\textit{A candidate computer-assisted proof of the sun and balanced double sun bounds}
+\textit{A computer-assisted proof and Lean 4 formalization of the Gutman--Furtula--Bozkurt conjecture}
 
 For a simple connected graph \(G\) on \(n\ge2\) vertices, let \(d_v\) be the degree of \(v\).
 The Randić matrix \(R\) has entry \(1/\sqrt{d_v d_w}\) on an edge \(vw\) and zero elsewhere.
@@ -88,7 +88,7 @@ The sun has deficit \(\delta\) for \(p\ge1\), and the balanced double sun has de
 For a graph competitive with the conjectured extremizer, the core has at most nine vertices. The multiplicities of pendant paths can still be arbitrarily large. Convexity turns whole intervals of multiplicities, including unbounded intervals, into individual matrix inequalities. The final check uses only integers and rational numbers.
 
 \smallskip
-{\small\color{ink}\textbf{Status and provenance.} Aarush Rawal (ORCID 0009-0006-0951-9644) curated the AI-generated argument and code. Section 10 describes the changes. The argument awaits external review and full formal verification. No priority claim is made.}
+{\small\color{ink}\textbf{Status and provenance.} Aarush Rawal (ORCID 0009-0006-0951-9644) curated the AI-generated argument and code. Lean verified the theorem with native computation (Section 11). External review is pending. No priority claim is made.}
 
 \newpage
 \heading{1. Pendant paths and the benchmark energies}
@@ -414,8 +414,8 @@ a positive multiple of the Schur complement. If all diagonals vanish, adding one
 The two programs share the analytic reduction. The certificate records actual subdivisions, so no assumption about convergence of a splitting heuristic is needed. At every split, the two children partition the parent into disjoint integer ranges with no omitted endpoint. Induction from the terminal nodes proves coverage even for an unbounded root box.
 
 \newpage
-\heading{10. Verification notes for v1.1.0}
-This copy revises the \href{https://zenodo.org/records/25460175}{v1.0.1 archive}. The theorem, normalization, starting boxes, and all 461 rows of the certificate are unchanged.
+\heading{10. Supplementary verification}
+This version extends the \href{https://zenodo.org/records/25476689}{v1.1.0 preprint}. The theorem, normalization, starting boxes, and all 461 rows of the certificate are unchanged.
 
 \sub{Two checks on the benchmark}
 \lbl{Order six} The graph \(D_{1,1}\) is \(P_6\). Its random-walk matrix is similar to \(R\), with eigenvectors \((\cos(jk\pi/5))_{j=0}^5\) for \(k=0,\ldots,5\), by the cosine addition formula at interior vertices and reflection at the ends. The six distinct eigenvalues are \(\cos(k\pi/5)\), giving
@@ -427,7 +427,33 @@ This agrees with (1). The \(p=q\) display on page 4 of \href{https://arxiv.org/p
 \lbl{Directed rounding} For the separate one-vertex-core comparisons in Section 4, the ordinary-unit threshold is \((4-\D(D_{p,q}))/\sqrt2\). Thus the coefficient of \(1/\sqrt2\) in Section 7 is \(4-6=-2\). If \(a\le1/\sqrt2\le b\), use \(-2b\) in the lower bound and \(-2a\) in the upper bound. The revised C\# verifier corrects this sign issue in v1.0.1. The Python audit already orders the endpoints. Every box in Section 7 has \(L\ge6\).
 
 \sub{Scope of supplementary checks}
-The revised C\# verifier checks inertia and Faddeev--LeVerrier with Descartes' rule at all 10,632 endpoints. In v1.0.1 the latter covered 1,896 endpoints on 83 nodes. The Sturm and block-congruence program checks the spectral brackets using a shared matrix construction. It does not reconstruct the subdivision tree. Lean replays all 461 nodes using \file{native\_decide}, which trusts the compiler. The build reports axiom dependencies for 93 selected declarations, including the original 34. The partial formalization includes the determinant integral and the forest estimate for normalized rows. The graph reduction, spectral interpretation of the numerical counts and final theorem remain open in Lean. See \file{STATUS.md} for details.
+The revised C\# verifier checks inertia and Faddeev--LeVerrier with Descartes' rule at all 10,632 endpoints. In v1.0.1 the latter covered 1,896 endpoints on 83 nodes. The Sturm and block-congruence program checks the spectral brackets using a shared matrix construction. It does not reconstruct the subdivision tree. The formal proof uses a different spectral certificate, described below.
+
+\newpage
+\heading{11. Formal proof in Lean 4}
+\sub{Statement and coverage}
+The declaration \file{Randic.maximal\_randic} in \file{RandicComplete.lean} proves the proposition \file{Randic.MaximalRandic} from version 1.1.0. It quantifies over finite connected simple graphs and includes both equality implications and the exception at order three. The proof handles small orders, marks the pendant pieces and proves the core reduction. For competitive graphs with at least two core vertices, it proves the nine-vertex bound and checks the possible shapes by extending partial vertex labelings.
+
+\sub{From the determinant to the local charges}
+The formal proof obtains the forest gain by integrating a lower bound on the squared row correlation divided by \(x^2\). Each light edge admits a parameter \(a\in\{1,2,4\}\) with lower bound \(ax^2/(4(a^2+x^2)^2)\), whose integral is \(\pi/16\). Without direct leaves, a determinant comparison at the cubic threshold replaces the interlacing argument. The proof with direct leaves uses the arctangent integral to bound the correction. These estimates imply the payment inequality used in the structural reduction.
+
+\sub{A second spectral certificate}
+For each terminal box, let \(Y\) be its symmetric envelope of dimension \(L\). The data in \file{gram.txt} give integer columns \(v_j\) and signs \(\sigma_j\). With \(D=10^{10}\), Lean checks entrywise that
+\[
+  \left|D^2Y_{ik}-\sum_j\sigma_j(v_j)_i(v_j)_k\right|\le 100D .
+\]
+A signed rank-one term has trace norm \(\|v_j\|_2^2\). Each matrix unit has trace norm one, so the residual costs at most \(100DL^2\). Thus
+\[
+  D^2\tn Y\le \sum_j \|v_j\|_2^2+100DL^2 .
+\]
+The checked budget is strictly below the scaled comparison threshold. Lean proves coverage from the 95 starting boxes through 183 splits to 278 terminal certificates, including unbounded intervals. This route bypasses the conditional root-counting argument in \file{RandicBridge.lean}.
+
+\sub{Reproduction and trust}
+Run \file{python -I check.py} with the paths described in \file{LEAN.md}. The clean build used Lean and mathlib 4.19.0, compiled 92 modules and checked 106 axiom reports. The theorem depends on \file{propext}, \file{Classical.choice}, \file{Quot.sound} and \file{Lean.ofReduceBool}. The last dependency means the finite checks using \file{native\_decide} trust the Lean compiler and runtime. The analytic deficit and local charge results use the first three alone.
+
+\newpage
+\heading{12. Related work and references}
+Two further public projects overlap with parts of the argument. The November 2026 note [5] derives necessary leaf and minimum-degree conditions. The formalization [6] treats several families, including the optimal balance of double suns, and identifies remaining cases with several high-degree vertices. We cite these results separately from the all-graph theorem. The formal proof in this release uses the Lean sources and certificates described in Section 11.
 
 \sub{References}
 {\small
@@ -438,5 +464,9 @@ The revised C\# verifier checks inertia and Faddeev--LeVerrier with Descartes' r
 [3] X. Zhao, Y. Shao and Y. Gao, \href{https://doi.org/10.46793/match.88-1.157Z}{On Randić energy of coral trees}, \textit{MATCH Commun. Math. Comput. Chem.} \textbf{88} (2022), 157--170.
 
 [4] D. Yin, \href{https://doi.org/10.3390/math14183338}{On the R-spectrum and Randić energy of Kragujevac-like trees}, \textit{Mathematics} \textbf{14} (2026), 3338.
+
+[5] mxym/math, \href{https://github.com/mxym/math/pull/64}{Bound Randić energy by minimum degree and by leaf count}, GitHub pull request 64, November 2026.
+
+[6] din-G-ZHen, \href{https://github.com/din-G-ZHen/randic-energy-lean4/tree/20294c7c1298c2a67c7f355e434541fcc8250b62}{A sharp asymptotic upper bound for the Randić energy of connected graphs and partial resolution of the Gutman--Furtula--Bozkurt conjecture}, GitHub, November 2026.
 }
 \end{document}

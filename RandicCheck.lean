@@ -1,5 +1,6 @@
 import RandicAnalyticExtended
 import RandicTarget
+import RandicComplete
 import RandicReduction
 import RandicCommon
 import RandicBridge
@@ -8,7 +9,8 @@ import RandicDeterminant
 import RandicForest
 import RandicComplex
 
--- The target is a definition. There is no proof declaration for it.
+-- Check the original proposition and its proof independently of the reports below.
+example : Randic.MaximalRandic := Randic.maximal_randic
 #check Randic.MaximalRandic
 #print axioms RandicAnalytic.sqrt2_bounds
 #print axioms RandicAnalytic.delta_bounds
@@ -103,3 +105,19 @@ import RandicComplex
 #print axioms Randic.complex_shift
 #print axioms Randic.shift_nonzero
 #print axioms Randic.complex_integral
+
+
+#print axioms Randic.Global.Site.bare_bound
+#print axioms Randic.Global.Site.charge_bound
+#print axioms Randic.Global.graph_deficit
+#print axioms Randic.Global.spanning_deficit
+#print axioms Randic.Pendant.actual_bill
+#print axioms Randic.Gram.checked
+#print axioms Randic.Gram.all_envelopes
+#print axioms Randic.Gram.all_contractions
+#print axioms Randic.Grow.classified
+#print axioms Randic.Pendant.one
+#print axioms Randic.Pendant.many
+#print axioms Randic.resolve_connected
+#print axioms Randic.maximal_randic
+

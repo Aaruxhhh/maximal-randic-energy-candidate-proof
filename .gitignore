@@ -11,3 +11,12 @@ __pycache__/
 *.olean
 *.ilean
 !run.log
+
+!full-build.log
+!RandicComplete.log
+!RandicCheck.log
+!HostileAudit.log
+!hostile_check.log
+.lake/
+.DS_Store
+Thumbs.db
