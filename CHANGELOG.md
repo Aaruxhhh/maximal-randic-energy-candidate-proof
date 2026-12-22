@@ -1,6 +1,6 @@
 # Release history
 
-## v2.0.0 — Complete Lean formalization
+## [v2.0.0](https://doi.org/10.5281/zenodo.25520523) — Complete Lean formalization
 
 - Proves the original all-graph target, including equality and the order-three exception.
 - Connects the determinant integral and forest inequality to local costs, core classification and the graph-energy comparison.

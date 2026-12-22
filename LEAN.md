@@ -31,4 +31,4 @@ The final axiom report contains `propext`, `Classical.choice`, `Lean.ofReduceBoo
 
 Python launches Lean and checks the transcript. Integer witness vectors and relabeling hints are inputs to Lean checkers. Their generators are outside the proof and are unnecessary for reproduction.
 
-This local AI-assisted formalization builds on the candidate manuscript and the [original project archive](https://zenodo.org/records/25460175). It makes no claim of independent review, publication or priority. See [LICENSE](LICENSE) for the original terms.
+The [v2.0.0 formalization](https://doi.org/10.5281/zenodo.25520523) builds on the candidate manuscript and the [original project archive](https://zenodo.org/records/25460175). It makes no claim of independent review or priority. See [LICENSE](LICENSE) for the original terms.

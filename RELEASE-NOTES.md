@@ -1,4 +1,8 @@
-## v2.0.0 â€” Complete Lean formalization
+## [v2.0.0](https://doi.org/10.5281/zenodo.25520523) â€” Complete Lean formalization
+
+**Zenodo DOI** [10.5281/zenodo.25520523](https://doi.org/10.5281/zenodo.25520523)
+
+The attached manuscript and repository ZIP include the DOI assigned after archiving. The tag and Zenodo snapshot preserve the original files. The Lean sources and certificates are identical.
 
 - Proves the original all-graph target, including equality and the order-three exception.
 - Connects the determinant integral and forest inequality to local costs, core classification and the graph-energy comparison.

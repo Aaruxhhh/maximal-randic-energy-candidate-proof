@@ -37,6 +37,8 @@ The [final dependency report](RandicComplete.log) lists `propext`, `Classical.ch
 
 ## Citation and licensing
 
+Aarush Rawal (2026). *Maximal Randić Energy of Connected Graphs* (v2.0.0). Zenodo. [10.5281/zenodo.25520523](https://doi.org/10.5281/zenodo.25520523)
+
 [Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25460174) · [Citation metadata](CITATION.cff) · [License](LICENSE)
 
 The manuscript is available under CC BY 4.0 and the code under MIT. Cite the specific archived version you used.
