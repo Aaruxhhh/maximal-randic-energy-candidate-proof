@@ -1,3 +1,5 @@
+import RandicGramTests
+import RandicCorollaries
 import RandicAnalyticExtended
 import RandicTarget
 import RandicComplete
@@ -12,6 +14,7 @@ import RandicComplex
 -- Check the original proposition and its proof independently of the reports below.
 example : Randic.MaximalRandic := Randic.maximal_randic
 #check Randic.MaximalRandic
+#check Randic.maximal_randic
 #print axioms RandicAnalytic.sqrt2_bounds
 #print axioms RandicAnalytic.delta_bounds
 #print axioms RandicAnalytic.double_sun_phi_strict_anti
@@ -120,4 +123,18 @@ example : Randic.MaximalRandic := Randic.maximal_randic
 #print axioms Randic.Pendant.many
 #print axioms Randic.resolve_connected
 #print axioms Randic.maximal_randic
-
+#print axioms RandicStatementAudit.odd
+#print axioms RandicStatementAudit.even
+#print axioms RandicStatementAudit.sun_ok
+#print axioms RandicStatementAudit.pair_ok
+#print axioms RandicStatementAudit.triangle_tie
+#print axioms RandicStatementAudit.orders
+#print axioms Randic.Gram.rejects_corruptions
+#print axioms Randic.odd_eq_iff
+#print axioms Randic.even_eq_iff
+#print axioms Randic.tree_of_sun_iso
+#print axioms Randic.tree_of_double_iso
+#print axioms Randic.sun_tree
+#print axioms Randic.double_tree
+#print axioms Randic.tree_extremal
+#print axioms Randic.maximizer_is_tree

@@ -11,6 +11,8 @@ __pycache__/
 *.olean
 *.ilean
 !run.log
+!verification/previous/*.log
+supplementary/generated-cases.csv
 
 !full-build.log
 !RandicComplete.log

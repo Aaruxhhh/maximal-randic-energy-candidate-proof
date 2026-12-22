@@ -1,97 +1,179 @@
-"""Recompile all modules in an empty directory with Lean 4.19.0.
-
-Python is only a launcher. Lean evaluates all certificate tests.
-Run python -I check.py with the local Windows installation or
-python -I check.py --mathlib PATH --lean PATH in another environment.
-"""
-from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+"""Verify the frozen v2.1.0 inputs, then rebuild in an empty directory."""
 import argparse
 import graphlib
-import sys
-sys.stdout.reconfigure(encoding='utf8')
 import hashlib
+import json
 import os
+from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+from datetime import datetime, timezone
 
-base = Path(__file__).resolve().parent
-default = Path(os.environ.get("LOCALAPPDATA", ".")) / "WilsonLean419"
-parser = argparse.ArgumentParser()
-parser.add_argument("--mathlib", type=Path, default=default / "mathlib")
-parser.add_argument("--lean", type=Path, default=default / "lean-4.19.0-windows/bin/lean.exe")
-parser.add_argument("--jobs", type=int, default=3)
-args = parser.parse_args()
-ml = args.mathlib.resolve()
-lean = args.lean.resolve()
-csvHash = "c408d4a5924d7400b5699a5afcb7c2a8eab67ad43adbf2ba694f6ba0728fb024"
+try:
+    import psutil
+except ImportError:
+    psutil = None
 
-def check(test,msg):
-    if not test:
-        raise SystemExit(msg)
+ROOT = Path(__file__).resolve().parent
+PIN = 'c44e0c8ee63ca166450922a373c7409c5d26b00b'
+DEFAULT = Path(os.environ.get("LOCALAPPDATA", ".")) / "WilsonLean419"
+TARGET = "Randic.maximal_randic : Randic.MaximalRandic"
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
-check(lean.is_file(), "Pass --lean with a path to the Lean 4.19.0 executable.")
-check((ml / ".lake/build/lib/lean/Mathlib").is_dir(), "Missing compiled Mathlib modules.")
-check(digest(base / "cases.csv")==csvHash, "Wrong cases.csv hash.")
-env = os.environ.copy()
-env["PATH"] = str(lean.parent) + os.pathsep + env.get("PATH", "")
-version = subprocess.check_output([str(lean),"--version"],env=env,text=True).strip()
-check("version 4.19.0," in version, version)
-print(version,flush=True)
-print("Certificate SHA256",csvHash,flush=True)
-for name,expected_hash in [
-    ("RandicTarget.lean","63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204"),
-    ("gram.txt","7a0a264e6c80b10af174eae144a5720e75fa4b826baa72d3e94790f1d9679e2c"),
-    ("extensions.txt","ccbb378e67ab2412d894f434fb6acfa9f369b2e616f48dc0ce2863198f0e15c0")]:
-    check(digest(base/name)==expected_hash,"Unexpected bytes in "+name)
-    print(name,expected_hash,flush=True)
+def require(ok, msg):
+    if not ok:
+        raise RuntimeError(msg)
 
-with tempfile.TemporaryDirectory(prefix="RandicLean-") as tmp:
-    work = Path(tmp)
-    for f in [*base.glob("Randic*.lean"),base / "cases.csv",base / "gram.txt",base / "extensions.txt"]:
-        shutil.copyfile(f,work/f.name)
-    deps = [d / ".lake/build/lib/lean" for d in sorted((ml / ".lake/packages").iterdir()) if d.is_dir()]
-    env["LEAN_PATH"] = os.pathsep.join(map(str,[work,ml / ".lake/build/lib/lean",*deps]))
-    def compile_module(name):
-        result = subprocess.run([str(lean),"-DwarningAsError=true","-o",name+".olean","./"+name+".lean"],
-                                cwd=work,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
-                                encoding="utf-8",errors="replace")
-        check(result.returncode==0 and (work/(name+".olean")).is_file(),result.stdout)
-        check("sorryAx" not in result.stdout, result.stdout)
-        print("Accepted",name,digest(work/(name+".lean")),flush=True)
-        return result.stdout
-    deps = {p.stem:re.findall(r"^import (Randic\w+)", p.read_text(encoding="utf8"),re.M)
-            for p in work.glob("Randic*.lean") if p.stem!="RandicCheck"}
-    order = graphlib.TopologicalSorter(deps)
-    order.prepare()
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        pending = {}
-        while order.is_active():
-            for name in order.get_ready():
-                pending[pool.submit(compile_module,name)] = name
-            completed,_ = wait(pending,return_when=FIRST_COMPLETED)
-            for job in completed:
-                job.result()
-                order.done(pending.pop(job))
 
-    final = compile_module("RandicCheck")
-    claims = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", final)
-    expected = re.findall(r"^#print axioms (\S+)",(work/"RandicCheck.lean").read_text(encoding="utf8"),re.M)
-    check(len(expected)==len(set(expected)) and [c for c,_ in claims]==expected, final)
-    native = []
-    for name,ax in claims:
-        used = set(ax.split(", "))
-        check(used <= {"propext","Classical.choice","Quot.sound","Lean.ofReduceBool"},name+ax)
-        if "Lean.ofReduceBool" in used:
-            native.append(name)
-    check(len([n for n in expected if n.startswith(("RandicAnalytic.","RandicRefExtended."))])==34,"original list changed")
-    print(final.strip())
-    print("Checked",len(expected),"axiom reports. Compiler-trusting results:",", ".join(native))
-    check("Randic.maximal_randic" in expected,"Missing final theorem report")
-    print("Verified Randic.maximal_randic : Randic.MaximalRandic")
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
+
+def git(folder, *args):
+    return subprocess.check_output(["git", "-C", str(folder), *args], text=True).strip()
+
+
+def checkout(folder, rev):
+    require(git(folder, "rev-parse", "HEAD") == rev, f"Wrong revision in {folder}")
+    require(not git(folder, "status", "--porcelain", "--untracked-files=normal"),
+            f"Modified checkout: {folder}")
+    return folder / ".lake/build/lib/lean"
+
+
+def inputs(root):
+    pins = json.loads((root / "verification/inputs.json").read_text())
+    files = [*root.glob("Proof/**/*.lean"), *root.glob("certificates/*"),
+             root / "verification/claims.txt", root / "lean-toolchain",
+             root / "lakefile.toml", root / "lake-manifest.json"]
+    actual = {p.relative_to(root).as_posix(): sha(p) for p in files}
+    require(pins == actual, "Input mismatch: " + str(sorted(
+        k for k in pins.keys() | actual.keys() if pins.get(k) != actual.get(k))))
+    require(sum(n.endswith(".lean") for n in pins) == 95, "Unexpected module count")
+    return pins
+
+
+def audit(output, expected):
+    require(TARGET in output.splitlines(), "Wrong theorem type")
+    claims = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", output)
+    require(len(expected) == len(set(expected)) == 121 and
+            [n for n, _ in claims] == expected, "Missing, duplicated or reordered report")
+    results = {n: ax.split(", ") for n, ax in claims}
+    standard = {"propext", "Classical.choice", "Quot.sound"}
+    for name, deps in results.items():
+        require(set(deps) <= standard | {"Lean.ofReduceBool"}, name + str(deps))
+        if name in ("Randic.Global.graph_deficit", "Randic.Global.Site.charge_bound"):
+            require(set(deps) <= standard, name + " uses native evaluation")
+    require("Randic.maximal_randic" in results, "No final axiom report")
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mathlib", type=Path, default=DEFAULT / "mathlib")
+    parser.add_argument("--lean", type=Path, default=DEFAULT / "lean-4.19.0-windows/bin/lean.exe")
+    parser.add_argument("--jobs", type=int, default=3)
+    parser.add_argument("--report", type=Path)
+    parser.add_argument("--preflight", action="store_true")
+    args = parser.parse_args()
+    require(args.jobs >= 1, "Need at least one worker")
+    start = time.monotonic()
+    stamp = datetime.now(timezone.utc).isoformat()
+    ml, lean = args.mathlib.resolve(), args.lean.resolve()
+    pins = inputs(ROOT)
+    lib = checkout(ml, PIN)
+    require((lib / "Mathlib").is_dir(), "Missing compiled mathlib")
+    manifest = json.loads((ml / "lake-manifest.json").read_text())
+    revisions = {p["name"]: p["rev"] for p in manifest["packages"]}
+    paths = [checkout(ml / ".lake/packages" / n, r) for n, r in revisions.items()]
+    env = os.environ.copy()
+    env["PATH"] = str(lean.parent) + os.pathsep + env.get("PATH", "")
+    env.pop("LEAN_SRC_PATH", None)
+    env.pop("LEAN_SYSROOT", None)
+    version = subprocess.check_output([str(lean), "--version"], env=env, text=True).strip()
+    require("version 4.19.0," in version and "commit 6caaee842e94" in version, version)
+    print(stamp, platform.platform(), "Python", platform.python_version(), "jobs", args.jobs)
+    print(version)
+    print("mathlib", PIN, "and", len(paths), "clean pinned dependencies")
+    print("Input manifest SHA256", sha(ROOT / "verification/inputs.json"))
+    if args.preflight:
+        print("Preflight only. No proofs compiled.")
+        return
+    with tempfile.TemporaryDirectory(prefix="Randic-") as tmp:
+        work = Path(tmp)
+        src = work / "Proof"
+        for name, digest in pins.items():
+            dest = work / name
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(ROOT / name, dest)
+            require(sha(dest) == digest, "Copy differs: " + name)
+        env["LEAN_PATH"] = os.pathsep.join(map(str, [src, lib, *paths]))
+        expected = (work / "verification/claims.txt").read_text().splitlines()
+        deps = {p.stem: re.findall(r"^import (Randic\w+)", p.read_text(encoding="utf8"), re.M)
+                for p in src.glob("*.lean")}
+        require(all(set(v) <= deps.keys() for v in deps.values()), "Missing project import")
+        require("RandicCheck" in deps, "Missing final module")
+        metrics = {}
+
+        def compile_one(name):
+            then = time.monotonic()
+            out = src / (name + ".olean")
+            with tempfile.TemporaryFile() as log:
+                proc = subprocess.Popen([str(lean), "-j2", "-DwarningAsError=true", "-o",
+                                         out.name, "./" + name + ".lean"],
+                                        cwd=src, env=env, stdout=log, stderr=subprocess.STDOUT)
+                peak = 0
+                if psutil:
+                    try:
+                        monitor = psutil.Process(proc.pid)
+                        while proc.poll() is None:
+                            peak = max(peak, monitor.memory_info().rss)
+                            time.sleep(0.25)
+                    except psutil.Error:
+                        pass
+                code = proc.wait()
+                log.seek(0)
+                output = log.read().decode("utf8", "replace")
+            require(code == 0 and out.is_file() and "sorryAx" not in output,
+                    f"Rejected {name}\n{output}")
+            return output, {"seconds": round(time.monotonic() - then, 3),
+                            "sampled_peak_rss_bytes": peak or None,
+                            "sha256": sha(src / (name + ".lean"))}
+
+        order = graphlib.TopologicalSorter(deps)
+        order.prepare()
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            pending = {}
+            while order.is_active():
+                for name in order.get_ready():
+                    pending[pool.submit(compile_one, name)] = name
+                completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+                for job in completed:
+                    name = pending.pop(job)
+                    output, metrics[name] = job.result()
+                    print("Accepted", name, metrics[name]["sha256"])
+                    if name == "RandicCheck":
+                        print(output.strip())
+                        results = audit(output, expected)
+                    order.done(name)
+        require(set(metrics) == set(deps), "Incomplete build")
+        require(inputs(ROOT) == pins, "Inputs changed during build")
+        report = dict(start_utc=stamp, seconds=round(time.monotonic() - start, 3),
+                      platform=platform.platform(), python=platform.python_version(),
+                      jobs=args.jobs, lean=version, mathlib=PIN, dependencies=revisions,
+                      inputs=pins, modules=metrics, axioms=results, verified=TARGET)
+        if args.report:
+            args.report.write_bytes((json.dumps(report, indent=2, sort_keys=True) + "\n").encode())
+        print("Checked", len(metrics), "modules and", len(results), "axiom reports in",
+              report["seconds"], "seconds")
+        print("Verified", TARGET)
+
+
+if __name__ == "__main__":
+    main()

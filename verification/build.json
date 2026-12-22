@@ -1,0 +1,1209 @@
+{
+  "axioms": {
+    "Randic.Global.Site.bare_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.Global.Site.charge_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.Global.graph_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.Global.spanning_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.Gram.all_contractions": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Gram.all_envelopes": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Gram.checked": [
+      "propext",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Gram.rejects_corruptions": [
+      "propext",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Grow.classified": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Pendant.actual_bill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.Pendant.many": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.Pendant.one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.all_boxes_limit": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.at_most_one_cycle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.balanced_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.base_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.branch_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.certificate_checked": [
+      "propext",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.checked_profile": [
+      "propext",
+      "Lean.ofReduceBool"
+    ],
+    "Randic.common_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.complex_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.complex_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.contracts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.core_count_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.covered_of_divide": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Randic.covered_of_pass": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Randic.delta_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.det_integrand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.det_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.determinant_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.diagonal_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.divide_covers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Randic.double_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.double_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.enclosed_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.even_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.forest_log_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.gram_log_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.graph_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.head_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.hermitianR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.kernel_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.kernel_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.linear_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.locate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.log_term_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.log_term_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.mask_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.matrix_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.max_core_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.maximal_randic": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.maximizer_is_tree": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.no_branch_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.numerical_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.odd_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.orbit_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.outer_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.passed_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.primitive_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.projected_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.rejects_corruptions": [
+      "propext",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.replay_covers": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Randic.resolve_connected": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.root_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.rotated_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.scalar_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.scaled_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.shared": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.shift_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.sign_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.starting_boxes_covered": [
+      "propext",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.sun_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.sun_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.threshold_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.tpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.tree_extremal": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "Randic.tree_of_double_iso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.tree_of_sun_iso": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.two_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.two_representatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Randic.two_step_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.balanced_double_sun_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.benchmark_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.branch_k_ge_4_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.common_neighbor_gain_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.core_size_lt_ten_no_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.core_size_lt_ten_one_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.cubicG_pos_of_endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.cubic_k_ge_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.cubic_table_row1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.cubic_table_row2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.cubic_table_row3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.delta_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.direct_leaf_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.direct_leaf_sqrt_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.direct_leaf_u1_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.double_sun_phi_strict_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.even_convex_monotone_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.one_vertex_core_u1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.rational_similarity_edges": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicAnalytic.sqrt2_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.compression_order_and_parity": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.descartes_gap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.direct_leaf_line2_monotone_d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.direct_leaf_u2_u1_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.direct_leaf_u_ge_3_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.domination_sign_flips": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.double_sun_balance_strictly_better": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.double_sun_balanced_unique_prod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.handshaking_le_s": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.hermitian_ip_light_real_part": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.one_vertex_core_u1_all_ge_6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.rational_similarity_edges_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.schur_arm_2x2_and_local_W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicRefExtended.section6_constants": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicStatementAudit.even": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "RandicStatementAudit.odd": [
+      "propext",
+      "Classical.choice",
+      "Lean.ofReduceBool",
+      "Quot.sound"
+    ],
+    "RandicStatementAudit.orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RandicStatementAudit.pair_ok": [
+      "propext"
+    ],
+    "RandicStatementAudit.sun_ok": [
+      "propext"
+    ],
+    "RandicStatementAudit.triangle_tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "dependencies": {
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904"
+  },
+  "inputs": {
+    "Proof/RandicActualBill.lean": "9f11d961e0b1aa82eafc09fee4a3cdb4ed96ced0f26d0e4462a85991862af274",
+    "Proof/RandicAnalytic.lean": "b9d7bd2d42c6db1c03c91a8940067acddc09354521162679f3a462d318513f10",
+    "Proof/RandicAnalyticExtended.lean": "7a2d593c7f73c10ea67f0e984282b1b132f36247b262747692f1d1e67b045909",
+    "Proof/RandicArithmetic.lean": "1c53dcb446f354017cd5142d1a835b401b1dd1fc937325ad2aae48376a87bfa7",
+    "Proof/RandicArms.lean": "58192122497c3713f314e57a1d3dedbd73582e038ed8d4a609a57eb3349e8084",
+    "Proof/RandicBare.lean": "45b7ba4a4624c078a71b183abefaa395e589ba51bb1577e2315818f1b4edd3ff",
+    "Proof/RandicBenchmark.lean": "381fcc1cfa41d4480d38b8bee87e7a1aedff6a6e20431ce84aec6d1083f911a6",
+    "Proof/RandicBill.lean": "fbb81456642924026fdcd3ed1f70dc16f78f61a444e8597fcbeb5bdc88437d6a",
+    "Proof/RandicBipartite.lean": "0eb51f1651be29bd3fc0ab23841e400b66c1798e794c14d793ced5d22ec785d0",
+    "Proof/RandicBlock.lean": "62b313de28b7fbdd59d20e12f80767c22e44d1739b7f11c4d4fe3a6c4c5ffabf",
+    "Proof/RandicBounds.lean": "660f83a1aa7e9124befea5d4ebcf16402a795a2aa107189faf97bba4037f8c82",
+    "Proof/RandicBoxes.lean": "9474eb839d9c6b22470f319d57362580df9ee4585ea0fe2171db0762f099861f",
+    "Proof/RandicBridge.lean": "13e5c7f0c02670c8b89419b421692814e9eef3f37927744f4d44e8a2d5ccb90d",
+    "Proof/RandicCertMass.lean": "6d71de4119c133f8bc12c716700b913d16867c70fb752bfea57b78d6986eadf3",
+    "Proof/RandicCertificate.lean": "d51fb6498e110a7d5deff994eaa24737bbf1bcf4493db80780c3517dd0016318",
+    "Proof/RandicChain.lean": "bbb82797e1de17b24dc6007defb9cb756f76c3d59996e2105ddc2512030ae204",
+    "Proof/RandicCharge.lean": "5a16d35ba689acd856553272754b7c3752999bc0d130432440e4c1ca225c2f68",
+    "Proof/RandicCheck.lean": "25808a7682179b82bd9a879af2739f9213a46f0ce6e6f97bd558d0dc21a700dd",
+    "Proof/RandicCommon.lean": "5ab40dd067eef8ccbb680245ae05c7c951fed988361685dc15a1ca9c0085c041",
+    "Proof/RandicComparison.lean": "00f39a893cc23ec055e05e30006041247468d949635c15bce7cf81d8440af062",
+    "Proof/RandicComplete.lean": "406548eb11597ef2c349f37840858905dc88f8c44287e909904984df419af5a9",
+    "Proof/RandicComplex.lean": "2d7b96c616fc301491857e2983b0578fb5d56dfdc48a7746c6c0eb971860cca6",
+    "Proof/RandicCompressed.lean": "bc60e7043396d36d173581698d4035510c85921e6c541cc9f76561471e872827",
+    "Proof/RandicCorollaries.lean": "257f5cb166514494e307b8ff88663db49b2ddf1c792790e30987318bf1e2b941",
+    "Proof/RandicCorrection.lean": "5e57da4b50b3e92b6442936b3342a746e12ed043b599dc744fc1062fa4f0ba33",
+    "Proof/RandicCosts.lean": "fa1ea033fcaf87d21fb0652a2b0321cc39746cf71567ef8e05cf8c6e4f68bea4",
+    "Proof/RandicCoverage.lean": "8d57f8f367f8e585ff7eeaba2f5681a1726061bb637866be566ed1e3df51e214",
+    "Proof/RandicDecor.lean": "abca7b9932a76a61d2d3c11e96d77ae9c80e19c8ae064d407b2572b5a23c62ba",
+    "Proof/RandicDelete.lean": "5918ed06c511e0464bf2bd2b81565ee65146dec741f6692aa6924287772b3564",
+    "Proof/RandicDeterminant.lean": "e6c10e8df60a6f6c37abe532ea9d879ca07942ec7d2fd8c8cb885af6afc3aa88",
+    "Proof/RandicDirect.lean": "b4093febbf3da4dee247e820109357dbcdd0658b758df53a75055a64fb25d3c1",
+    "Proof/RandicDouble.lean": "5964d94fcc71c119a445062d9bd9826ea24b9758c462416d39ca83293efe0ba7",
+    "Proof/RandicEquationThree.lean": "7e74d1b4ced4dea54f309f48e5dc1fd0efa39f5c542fdd5b4d91e1f4e76c325f",
+    "Proof/RandicExtensions.lean": "78d7a005565d1df853c13a99cfc6e3b76f02abd867d908fe029497bafb9e7aa9",
+    "Proof/RandicExtremal.lean": "ffa5f038dd2cbeed04412d6ea640450d05ba0d96a6a5a73122e697b4dcd69759",
+    "Proof/RandicFamilies.lean": "f64b2976a9f28234fbfd7df266a6d7f4abaf0aa7cfd9b79da2cffa3a2f866197",
+    "Proof/RandicFibers.lean": "63ff6f9bd4f7bcb463aff1d9b6579d420c7e32d1d7efd5c72d083d9f502d0284",
+    "Proof/RandicForest.lean": "7b3dd33e22bb06f8403caca872439396f6ce35c4a0db39841e650d154a8520e8",
+    "Proof/RandicForestCheck.lean": "4c96fd9b7ff7f2a5e115e08fac8f9f5cb4a620999e87956e4b51575df5ae171e",
+    "Proof/RandicGainIntegral.lean": "c758f2f7a89ae35d2236a61f35b1f05932157cb9dfcaf37e83ab67d73f11013f",
+    "Proof/RandicGlobalDeficit.lean": "b06c2f82140cbbdb349e2514a27409fd27097ac218b11fb491b7353db7854dfb",
+    "Proof/RandicGlobalLog.lean": "35b44e6e5b00a92b800af9fdabaa5c45c4be9546ee59bebb046d5b1875a6c1b0",
+    "Proof/RandicGram.lean": "f473f392e681a637fec06007a38499dfe95ad28feb539dd15eb111ec0adbe149",
+    "Proof/RandicGramTests.lean": "bdb08f396d0cdedde54aad84edfb33e3e2956eb0225169ba908ea702afdf5a21",
+    "Proof/RandicGraphDeficit.lean": "10a99eda0d66741744e2d84c2560efd3375e02d51b543a98a0b34fb8a4640a56",
+    "Proof/RandicGrow.lean": "7d8e8dc7dac2d4e7ee4e0aabd3665229e73017a9db8c3c3f1f3ada9550451488",
+    "Proof/RandicIntegral.lean": "ef2ba595c8c4fc4c039e015e00a5222f36a80a952676d6793537b7a6d26f3f98",
+    "Proof/RandicLayout.lean": "dc9b68a57c7bf9c59649fd26a3f23947a6a875cc4f0bb76b53d761d29c21c17c",
+    "Proof/RandicLeaf.lean": "1999be9da2cc54c4c895a0b4a8ad5be3958f0674abdc6264c6adc2d47ab65244",
+    "Proof/RandicLift.lean": "ea5e117c3d5eb224a0296f5f8d18c21dd361e280a22f13a57c19b941c0278426",
+    "Proof/RandicMany.lean": "5770cdb0fe5a23f7855afd8eea343f3a9ea22d7d8889434d89739c19320728aa",
+    "Proof/RandicMarkedDegrees.lean": "d3a15922957bedffea910f8997899f1ad6d0c5eb5b3b4b21326afe7250621b55",
+    "Proof/RandicMatch.lean": "d7bcc94c53619d8b92d52107c621a38fad86b43a258b3205643bcf4d15a35168",
+    "Proof/RandicModel.lean": "71a9fed6a446af82b8a4de67664b031cf526e884bc5e4964d50cf613a92863c2",
+    "Proof/RandicNoLeaves.lean": "2c27ac196bf353af0ad5caf726f180923ebee3aa588458ecc126f33045a5bf45",
+    "Proof/RandicNormalize.lean": "ac1b07f484d33baca9732c2d63f1b24b1714f1255231f98beaf9b604326305bb",
+    "Proof/RandicOne.lean": "768781270988b7769793c7cf81a16f036e94eb8ebea4428ecbf1c74add04c80b",
+    "Proof/RandicOrient.lean": "5e5201985222931e0c7da87f432ef69ac0622acb5e86ef7a945464ef058040c8",
+    "Proof/RandicOrnDegrees.lean": "3e8f4aa5374b5ef60c1fa984bcb6dd2c62c339030871b016b2a70507ad982a7f",
+    "Proof/RandicOrnament.lean": "75769bd4ce0961753604becea72b261f2b63ffdb95af7b48684d7219b5607973",
+    "Proof/RandicPendant.lean": "8d737efe4c0882906e91b94e1d3257f25fb06006e5e767fd2132f7e4e4c27684",
+    "Proof/RandicPieces.lean": "75394076933b00fe8e26f91e1ef240cd77980fe5718a8a2aa7847979e4493ca4",
+    "Proof/RandicPrune.lean": "c63ce2d93ff42287cd8c38565ee1a687abdb251fd1d219b8100eaa0f9fcf8b82",
+    "Proof/RandicQuadratic.lean": "d93b36d719454f175e2e7df2d3a453ec1f3edbe292855c02e774d10de54eacf3",
+    "Proof/RandicRatios.lean": "3804daa51a4966da39ed6df0774742384a764aa45bbb31ebcbdf9b33eca046c1",
+    "Proof/RandicReduction.lean": "8dc28d481d915298c8f21e88538c9e78d5a65210b49f8cf2149b4a187ae35172",
+    "Proof/RandicRegular.lean": "3ca59ffb39000b782db0311458c15314797a1813614175700e8791ece82a992c",
+    "Proof/RandicReindex.lean": "716bd62b2d3d50aa097960d2245dcbfa32b34bfd9e773109385787df13f101e3",
+    "Proof/RandicReplay.lean": "2161c33510caed8dfffae2ad0a09d33d6355ecad66f847b62269c08e487dd014",
+    "Proof/RandicResolved.lean": "12c95b39614dc62a1d8025832f246fcd7e6e06eb07a3a532f1f1e098c96015fe",
+    "Proof/RandicRooting.lean": "25bc3dc7645681fe9f0c7fb37f282c54e1a7e33226c5db78b783482359b7a997",
+    "Proof/RandicRows.lean": "0aad00251c5d93aff1d752d6a6dc510ebd8a96ffe0ac485c7c718da8c2be045b",
+    "Proof/RandicScaled.lean": "4d6be7ee7ee905a6fac62ca091a5018179fa8955f9848b3d60a009eaec30839f",
+    "Proof/RandicSchur.lean": "a2f664db8a06303a6928483ca929a49c72b45f376ec2852ecdf830afd7f7d2f3",
+    "Proof/RandicSite.lean": "87895cc6651524bf53ba8a9d9620a95aba8b2f01680892a0141e9dce2c7fb94d",
+    "Proof/RandicSix.lean": "f52a4bfbce0b825bee850e31185b7e5fd3be8c2ae26d658da43908a82c4dd50c",
+    "Proof/RandicSlots.lean": "e7f725f4a24a971f3c655bad6d67d61acc0d90347309f136f0d959094229b126",
+    "Proof/RandicSmall.lean": "615d8ef1118019be4efd8d8dfea48da27e40d97ad14c3d8c14777cc0b984cb4e",
+    "Proof/RandicSparse.lean": "363a4c73344b8ce3284c649c1c3f0f2440b8fa588f8f1417c15713746c6c925d",
+    "Proof/RandicSpectral.lean": "893a6c382c98496a77a9d8479dbfe1c778cd2dfb54532c72fe3bacafde004b8d",
+    "Proof/RandicSpider.lean": "3d1af06c2cfe107afadbde162fd82555c0414f95781658ff80a4f78f5d60f48b",
+    "Proof/RandicStatementAudit.lean": "4b96df8e45431a41cd79cc14c1bc6af0052b1181c7eb44913f71b76d217e6932",
+    "Proof/RandicSun.lean": "6197256e2d1f0ef8b2688e299861d7163e00a526dba51e5a1bdd3087b011699a",
+    "Proof/RandicSunDegrees.lean": "fc3856ba83f31d3487c6af7069623f60167c358ae400a568b627839bb2ccb167",
+    "Proof/RandicTags.lean": "78b65432e1de2a20ec94cea276b8450b3151f42287cb0509ecfa3a8f9b5d6459",
+    "Proof/RandicTarget.lean": "63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204",
+    "Proof/RandicTests.lean": "619d0844f186dc88b6aa1b14815e7a2d1ba71a1aaa2ca20617a86b3638271a28",
+    "Proof/RandicThreshold.lean": "e33620a01652f6ce3498fbcd0791fe6196c6f5337346e3c92a5893fd552f2d7d",
+    "Proof/RandicTinyDuo.lean": "0e759693980fdd2577511b988d232282685584d075e8bfd785418f77c4a5d598",
+    "Proof/RandicTransfer.lean": "e291634ac0a5d252eddf6be0371b42b5a6646770681da54ffe9f1d1ca9ac0d22",
+    "Proof/RandicTransport.lean": "22b3a49f81a3d1a43e95f9921a680f61d5ca95102162e00f31f4f5b9d11f60d5",
+    "Proof/RandicTriangle.lean": "13d001e6373be8a4f0a80971a193d4959d19a9e364433a92739e318fe8866178",
+    "Proof/RandicTriple.lean": "0025a51548c870755723d4e05860c6a8eafcbcd005ec76666a6aba60cce4eea7",
+    "Proof/RandicValues.lean": "441afefe5c7854c035e70d5b8fdc6d72e8b11f5dccad8cea8db50f574d95c574",
+    "Proof/RandicWitness.lean": "c5505165aabb95cdf66365d2981cf3d9bdc49688c6b12c4170620317ccf24488",
+    "certificates/cases.csv": "c408d4a5924d7400b5699a5afcb7c2a8eab67ad43adbf2ba694f6ba0728fb024",
+    "certificates/extensions.txt": "ccbb378e67ab2412d894f434fb6acfa9f369b2e616f48dc0ce2863198f0e15c0",
+    "certificates/gram.txt": "7a0a264e6c80b10af174eae144a5720e75fa4b826baa72d3e94790f1d9679e2c",
+    "lake-manifest.json": "3a82d2d0e1a9e67a8b8a41167565ff932f648c453923a6f95873c69429a1deb7",
+    "lakefile.toml": "a36ec4fdd49ed145becee18293adbcbb6b7b364c20fe843f96f2f4a5a87b25e9",
+    "lean-toolchain": "f28855f24b5253d7e8949f38027066a06cdde238520086d421ba7ad24c27a691",
+    "verification/claims.txt": "8d0f5db28ed09a515b539f1f21e87267402977266c761756e747f0d8f50d00a3"
+  },
+  "jobs": 4,
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "modules": {
+    "RandicActualBill": {
+      "sampled_peak_rss_bytes": 1833209856,
+      "seconds": 10.281,
+      "sha256": "9f11d961e0b1aa82eafc09fee4a3cdb4ed96ced0f26d0e4462a85991862af274"
+    },
+    "RandicAnalytic": {
+      "sampled_peak_rss_bytes": 1113952256,
+      "seconds": 17.547,
+      "sha256": "b9d7bd2d42c6db1c03c91a8940067acddc09354521162679f3a462d318513f10"
+    },
+    "RandicAnalyticExtended": {
+      "sampled_peak_rss_bytes": 1235267584,
+      "seconds": 14.532,
+      "sha256": "7a2d593c7f73c10ea67f0e984282b1b132f36247b262747692f1d1e67b045909"
+    },
+    "RandicArithmetic": {
+      "sampled_peak_rss_bytes": 328146944,
+      "seconds": 1.515,
+      "sha256": "1c53dcb446f354017cd5142d1a835b401b1dd1fc937325ad2aae48376a87bfa7"
+    },
+    "RandicArms": {
+      "sampled_peak_rss_bytes": 1659142144,
+      "seconds": 10.531,
+      "sha256": "58192122497c3713f314e57a1d3dedbd73582e038ed8d4a609a57eb3349e8084"
+    },
+    "RandicBare": {
+      "sampled_peak_rss_bytes": 1833984000,
+      "seconds": 17.047,
+      "sha256": "45b7ba4a4624c078a71b183abefaa395e589ba51bb1577e2315818f1b4edd3ff"
+    },
+    "RandicBenchmark": {
+      "sampled_peak_rss_bytes": 1733259264,
+      "seconds": 13.796,
+      "sha256": "381fcc1cfa41d4480d38b8bee87e7a1aedff6a6e20431ce84aec6d1083f911a6"
+    },
+    "RandicBill": {
+      "sampled_peak_rss_bytes": 1569349632,
+      "seconds": 8.047,
+      "sha256": "fbb81456642924026fdcd3ed1f70dc16f78f61a444e8597fcbeb5bdc88437d6a"
+    },
+    "RandicBipartite": {
+      "sampled_peak_rss_bytes": 1660096512,
+      "seconds": 41.031,
+      "sha256": "0eb51f1651be29bd3fc0ab23841e400b66c1798e794c14d793ced5d22ec785d0"
+    },
+    "RandicBlock": {
+      "sampled_peak_rss_bytes": 1650524160,
+      "seconds": 33.985,
+      "sha256": "62b313de28b7fbdd59d20e12f80767c22e44d1739b7f11c4d4fe3a6c4c5ffabf"
+    },
+    "RandicBounds": {
+      "sampled_peak_rss_bytes": 1182900224,
+      "seconds": 25.407,
+      "sha256": "660f83a1aa7e9124befea5d4ebcf16402a795a2aa107189faf97bba4037f8c82"
+    },
+    "RandicBoxes": {
+      "sampled_peak_rss_bytes": 326569984,
+      "seconds": 1.75,
+      "sha256": "9474eb839d9c6b22470f319d57362580df9ee4585ea0fe2171db0762f099861f"
+    },
+    "RandicBridge": {
+      "sampled_peak_rss_bytes": 1663213568,
+      "seconds": 9.015,
+      "sha256": "13e5c7f0c02670c8b89419b421692814e9eef3f37927744f4d44e8a2d5ccb90d"
+    },
+    "RandicCertMass": {
+      "sampled_peak_rss_bytes": 1675546624,
+      "seconds": 9.531,
+      "sha256": "6d71de4119c133f8bc12c716700b913d16867c70fb752bfea57b78d6986eadf3"
+    },
+    "RandicCertificate": {
+      "sampled_peak_rss_bytes": 304934912,
+      "seconds": 22.672,
+      "sha256": "d51fb6498e110a7d5deff994eaa24737bbf1bcf4493db80780c3517dd0016318"
+    },
+    "RandicChain": {
+      "sampled_peak_rss_bytes": 1672077312,
+      "seconds": 10.031,
+      "sha256": "bbb82797e1de17b24dc6007defb9cb756f76c3d59996e2105ddc2512030ae204"
+    },
+    "RandicCharge": {
+      "sampled_peak_rss_bytes": 1823391744,
+      "seconds": 11.781,
+      "sha256": "5a16d35ba689acd856553272754b7c3752999bc0d130432440e4c1ca225c2f68"
+    },
+    "RandicCheck": {
+      "sampled_peak_rss_bytes": 1816690688,
+      "seconds": 98.453,
+      "sha256": "25808a7682179b82bd9a879af2739f9213a46f0ce6e6f97bd558d0dc21a700dd"
+    },
+    "RandicCommon": {
+      "sampled_peak_rss_bytes": 1074429952,
+      "seconds": 6.032,
+      "sha256": "5ab40dd067eef8ccbb680245ae05c7c951fed988361685dc15a1ca9c0085c041"
+    },
+    "RandicComparison": {
+      "sampled_peak_rss_bytes": 1633292288,
+      "seconds": 8.531,
+      "sha256": "00f39a893cc23ec055e05e30006041247468d949635c15bce7cf81d8440af062"
+    },
+    "RandicComplete": {
+      "sampled_peak_rss_bytes": 1820950528,
+      "seconds": 8.782,
+      "sha256": "406548eb11597ef2c349f37840858905dc88f8c44287e909904984df419af5a9"
+    },
+    "RandicComplex": {
+      "sampled_peak_rss_bytes": 1800548352,
+      "seconds": 27.39,
+      "sha256": "2d7b96c616fc301491857e2983b0578fb5d56dfdc48a7746c6c0eb971860cca6"
+    },
+    "RandicCompressed": {
+      "sampled_peak_rss_bytes": 1667874816,
+      "seconds": 10.781,
+      "sha256": "bc60e7043396d36d173581698d4035510c85921e6c541cc9f76561471e872827"
+    },
+    "RandicCorollaries": {
+      "sampled_peak_rss_bytes": 1622429696,
+      "seconds": 7.782,
+      "sha256": "257f5cb166514494e307b8ff88663db49b2ddf1c792790e30987318bf1e2b941"
+    },
+    "RandicCorrection": {
+      "sampled_peak_rss_bytes": 1727500288,
+      "seconds": 24.375,
+      "sha256": "5e57da4b50b3e92b6442936b3342a746e12ed043b599dc744fc1062fa4f0ba33"
+    },
+    "RandicCosts": {
+      "sampled_peak_rss_bytes": 1584689152,
+      "seconds": 15.281,
+      "sha256": "fa1ea033fcaf87d21fb0652a2b0321cc39746cf71567ef8e05cf8c6e4f68bea4"
+    },
+    "RandicCoverage": {
+      "sampled_peak_rss_bytes": 1650196480,
+      "seconds": 9.532,
+      "sha256": "8d57f8f367f8e585ff7eeaba2f5681a1726061bb637866be566ed1e3df51e214"
+    },
+    "RandicDecor": {
+      "sampled_peak_rss_bytes": 1527005184,
+      "seconds": 9.031,
+      "sha256": "abca7b9932a76a61d2d3c11e96d77ae9c80e19c8ae064d407b2572b5a23c62ba"
+    },
+    "RandicDelete": {
+      "sampled_peak_rss_bytes": 1518030848,
+      "seconds": 7.766,
+      "sha256": "5918ed06c511e0464bf2bd2b81565ee65146dec741f6692aa6924287772b3564"
+    },
+    "RandicDeterminant": {
+      "sampled_peak_rss_bytes": 1789014016,
+      "seconds": 38.312,
+      "sha256": "e6c10e8df60a6f6c37abe532ea9d879ca07942ec7d2fd8c8cb885af6afc3aa88"
+    },
+    "RandicDirect": {
+      "sampled_peak_rss_bytes": 1628524544,
+      "seconds": 9.781,
+      "sha256": "b4093febbf3da4dee247e820109357dbcdd0658b758df53a75055a64fb25d3c1"
+    },
+    "RandicDouble": {
+      "sampled_peak_rss_bytes": 1556774912,
+      "seconds": 22.297,
+      "sha256": "5964d94fcc71c119a445062d9bd9826ea24b9758c462416d39ca83293efe0ba7"
+    },
+    "RandicEquationThree": {
+      "sampled_peak_rss_bytes": 1803636736,
+      "seconds": 12.281,
+      "sha256": "7e74d1b4ced4dea54f309f48e5dc1fd0efa39f5c542fdd5b4d91e1f4e76c325f"
+    },
+    "RandicExtensions": {
+      "sampled_peak_rss_bytes": 918859776,
+      "seconds": 23.641,
+      "sha256": "78d7a005565d1df853c13a99cfc6e3b76f02abd867d908fe029497bafb9e7aa9"
+    },
+    "RandicExtremal": {
+      "sampled_peak_rss_bytes": 1700102144,
+      "seconds": 13.032,
+      "sha256": "ffa5f038dd2cbeed04412d6ea640450d05ba0d96a6a5a73122e697b4dcd69759"
+    },
+    "RandicFamilies": {
+      "sampled_peak_rss_bytes": 1663864832,
+      "seconds": 8.281,
+      "sha256": "f64b2976a9f28234fbfd7df266a6d7f4abaf0aa7cfd9b79da2cffa3a2f866197"
+    },
+    "RandicFibers": {
+      "sampled_peak_rss_bytes": 1534615552,
+      "seconds": 8.016,
+      "sha256": "63ff6f9bd4f7bcb463aff1d9b6579d420c7e32d1d7efd5c72d083d9f502d0284"
+    },
+    "RandicForest": {
+      "sampled_peak_rss_bytes": 1657495552,
+      "seconds": 9.265,
+      "sha256": "7b3dd33e22bb06f8403caca872439396f6ce35c4a0db39841e650d154a8520e8"
+    },
+    "RandicForestCheck": {
+      "sampled_peak_rss_bytes": 1532157952,
+      "seconds": 11.781,
+      "sha256": "4c96fd9b7ff7f2a5e115e08fac8f9f5cb4a620999e87956e4b51575df5ae171e"
+    },
+    "RandicGainIntegral": {
+      "sampled_peak_rss_bytes": 1745014784,
+      "seconds": 40.297,
+      "sha256": "c758f2f7a89ae35d2236a61f35b1f05932157cb9dfcaf37e83ab67d73f11013f"
+    },
+    "RandicGlobalDeficit": {
+      "sampled_peak_rss_bytes": 1811640320,
+      "seconds": 12.781,
+      "sha256": "b06c2f82140cbbdb349e2514a27409fd27097ac218b11fb491b7353db7854dfb"
+    },
+    "RandicGlobalLog": {
+      "sampled_peak_rss_bytes": 1608560640,
+      "seconds": 9.781,
+      "sha256": "35b44e6e5b00a92b800af9fdabaa5c45c4be9546ee59bebb046d5b1875a6c1b0"
+    },
+    "RandicGram": {
+      "sampled_peak_rss_bytes": 1687527424,
+      "seconds": 10.265,
+      "sha256": "f473f392e681a637fec06007a38499dfe95ad28feb539dd15eb111ec0adbe149"
+    },
+    "RandicGramTests": {
+      "sampled_peak_rss_bytes": 304369664,
+      "seconds": 12.078,
+      "sha256": "bdb08f396d0cdedde54aad84edfb33e3e2956eb0225169ba908ea702afdf5a21"
+    },
+    "RandicGraphDeficit": {
+      "sampled_peak_rss_bytes": 1786486784,
+      "seconds": 15.047,
+      "sha256": "10a99eda0d66741744e2d84c2560efd3375e02d51b543a98a0b34fb8a4640a56"
+    },
+    "RandicGrow": {
+      "sampled_peak_rss_bytes": 1557307392,
+      "seconds": 8.047,
+      "sha256": "7d8e8dc7dac2d4e7ee4e0aabd3665229e73017a9db8c3c3f1f3ada9550451488"
+    },
+    "RandicIntegral": {
+      "sampled_peak_rss_bytes": 1747484672,
+      "seconds": 10.781,
+      "sha256": "ef2ba595c8c4fc4c039e015e00a5222f36a80a952676d6793537b7a6d26f3f98"
+    },
+    "RandicLayout": {
+      "sampled_peak_rss_bytes": 307023872,
+      "seconds": 1.015,
+      "sha256": "dc9b68a57c7bf9c59649fd26a3f23947a6a875cc4f0bb76b53d761d29c21c17c"
+    },
+    "RandicLeaf": {
+      "sampled_peak_rss_bytes": 1624260608,
+      "seconds": 9.532,
+      "sha256": "1999be9da2cc54c4c895a0b4a8ad5be3958f0674abdc6264c6adc2d47ab65244"
+    },
+    "RandicLift": {
+      "sampled_peak_rss_bytes": 1727717376,
+      "seconds": 53.61,
+      "sha256": "ea5e117c3d5eb224a0296f5f8d18c21dd361e280a22f13a57c19b941c0278426"
+    },
+    "RandicMany": {
+      "sampled_peak_rss_bytes": 1859506176,
+      "seconds": 10.797,
+      "sha256": "5770cdb0fe5a23f7855afd8eea343f3a9ea22d7d8889434d89739c19320728aa"
+    },
+    "RandicMarkedDegrees": {
+      "sampled_peak_rss_bytes": 1581383680,
+      "seconds": 7.531,
+      "sha256": "d3a15922957bedffea910f8997899f1ad6d0c5eb5b3b4b21326afe7250621b55"
+    },
+    "RandicMatch": {
+      "sampled_peak_rss_bytes": 1672724480,
+      "seconds": 8.781,
+      "sha256": "d7bcc94c53619d8b92d52107c621a38fad86b43a258b3205643bcf4d15a35168"
+    },
+    "RandicModel": {
+      "sampled_peak_rss_bytes": 1616044032,
+      "seconds": 10.031,
+      "sha256": "71a9fed6a446af82b8a4de67664b031cf526e884bc5e4964d50cf613a92863c2"
+    },
+    "RandicNoLeaves": {
+      "sampled_peak_rss_bytes": 1685532672,
+      "seconds": 12.031,
+      "sha256": "2c27ac196bf353af0ad5caf726f180923ebee3aa588458ecc126f33045a5bf45"
+    },
+    "RandicNormalize": {
+      "sampled_peak_rss_bytes": 1656885248,
+      "seconds": 20.344,
+      "sha256": "ac1b07f484d33baca9732c2d63f1b24b1714f1255231f98beaf9b604326305bb"
+    },
+    "RandicOne": {
+      "sampled_peak_rss_bytes": 1833795584,
+      "seconds": 11.297,
+      "sha256": "768781270988b7769793c7cf81a16f036e94eb8ebea4428ecbf1c74add04c80b"
+    },
+    "RandicOrient": {
+      "sampled_peak_rss_bytes": 1490280448,
+      "seconds": 7.532,
+      "sha256": "5e5201985222931e0c7da87f432ef69ac0622acb5e86ef7a945464ef058040c8"
+    },
+    "RandicOrnDegrees": {
+      "sampled_peak_rss_bytes": 1528352768,
+      "seconds": 8.031,
+      "sha256": "3e8f4aa5374b5ef60c1fa984bcb6dd2c62c339030871b016b2a70507ad982a7f"
+    },
+    "RandicOrnament": {
+      "sampled_peak_rss_bytes": 1504501760,
+      "seconds": 8.782,
+      "sha256": "75769bd4ce0961753604becea72b261f2b63ffdb95af7b48684d7219b5607973"
+    },
+    "RandicPendant": {
+      "sampled_peak_rss_bytes": 1525370880,
+      "seconds": 24.656,
+      "sha256": "8d737efe4c0882906e91b94e1d3257f25fb06006e5e767fd2132f7e4e4c27684"
+    },
+    "RandicPieces": {
+      "sampled_peak_rss_bytes": 1512304640,
+      "seconds": 8.032,
+      "sha256": "75394076933b00fe8e26f91e1ef240cd77980fe5718a8a2aa7847979e4493ca4"
+    },
+    "RandicPrune": {
+      "sampled_peak_rss_bytes": 1529040896,
+      "seconds": 7.031,
+      "sha256": "c63ce2d93ff42287cd8c38565ee1a687abdb251fd1d219b8100eaa0f9fcf8b82"
+    },
+    "RandicQuadratic": {
+      "sampled_peak_rss_bytes": 1810694144,
+      "seconds": 12.282,
+      "sha256": "d93b36d719454f175e2e7df2d3a453ec1f3edbe292855c02e774d10de54eacf3"
+    },
+    "RandicRatios": {
+      "sampled_peak_rss_bytes": 1152241664,
+      "seconds": 26.672,
+      "sha256": "3804daa51a4966da39ed6df0774742384a764aa45bbb31ebcbdf9b33eca046c1"
+    },
+    "RandicReduction": {
+      "sampled_peak_rss_bytes": 1170518016,
+      "seconds": 27.141,
+      "sha256": "8dc28d481d915298c8f21e88538c9e78d5a65210b49f8cf2149b4a187ae35172"
+    },
+    "RandicRegular": {
+      "sampled_peak_rss_bytes": 1520205824,
+      "seconds": 8.031,
+      "sha256": "3ca59ffb39000b782db0311458c15314797a1813614175700e8791ece82a992c"
+    },
+    "RandicReindex": {
+      "sampled_peak_rss_bytes": 1509572608,
+      "seconds": 26.14,
+      "sha256": "716bd62b2d3d50aa097960d2245dcbfa32b34bfd9e773109385787df13f101e3"
+    },
+    "RandicReplay": {
+      "sampled_peak_rss_bytes": 318189568,
+      "seconds": 1.016,
+      "sha256": "2161c33510caed8dfffae2ad0a09d33d6355ecad66f847b62269c08e487dd014"
+    },
+    "RandicResolved": {
+      "sampled_peak_rss_bytes": 1661861888,
+      "seconds": 10.031,
+      "sha256": "12c95b39614dc62a1d8025832f246fcd7e6e06eb07a3a532f1f1e098c96015fe"
+    },
+    "RandicRooting": {
+      "sampled_peak_rss_bytes": 1506586624,
+      "seconds": 7.266,
+      "sha256": "25bc3dc7645681fe9f0c7fb37f282c54e1a7e33226c5db78b783482359b7a997"
+    },
+    "RandicRows": {
+      "sampled_peak_rss_bytes": 1750405120,
+      "seconds": 11.532,
+      "sha256": "0aad00251c5d93aff1d752d6a6dc510ebd8a96ffe0ac485c7c718da8c2be045b"
+    },
+    "RandicScaled": {
+      "sampled_peak_rss_bytes": 1615642624,
+      "seconds": 14.797,
+      "sha256": "4d6be7ee7ee905a6fac62ca091a5018179fa8955f9848b3d60a009eaec30839f"
+    },
+    "RandicSchur": {
+      "sampled_peak_rss_bytes": 1619361792,
+      "seconds": 10.281,
+      "sha256": "a2f664db8a06303a6928483ca929a49c72b45f376ec2852ecdf830afd7f7d2f3"
+    },
+    "RandicSite": {
+      "sampled_peak_rss_bytes": 1623625728,
+      "seconds": 10.281,
+      "sha256": "87895cc6651524bf53ba8a9d9620a95aba8b2f01680892a0141e9dce2c7fb94d"
+    },
+    "RandicSix": {
+      "sampled_peak_rss_bytes": 1688051712,
+      "seconds": 10.031,
+      "sha256": "f52a4bfbce0b825bee850e31185b7e5fd3be8c2ae26d658da43908a82c4dd50c"
+    },
+    "RandicSlots": {
+      "sampled_peak_rss_bytes": 1521201152,
+      "seconds": 9.016,
+      "sha256": "e7f725f4a24a971f3c655bad6d67d61acc0d90347309f136f0d959094229b126"
+    },
+    "RandicSmall": {
+      "sampled_peak_rss_bytes": 1698553856,
+      "seconds": 9.781,
+      "sha256": "615d8ef1118019be4efd8d8dfea48da27e40d97ad14c3d8c14777cc0b984cb4e"
+    },
+    "RandicSparse": {
+      "sampled_peak_rss_bytes": 1547501568,
+      "seconds": 9.531,
+      "sha256": "363a4c73344b8ce3284c649c1c3f0f2440b8fa588f8f1417c15713746c6c925d"
+    },
+    "RandicSpectral": {
+      "sampled_peak_rss_bytes": 1673818112,
+      "seconds": 12.532,
+      "sha256": "893a6c382c98496a77a9d8479dbfe1c778cd2dfb54532c72fe3bacafde004b8d"
+    },
+    "RandicSpider": {
+      "sampled_peak_rss_bytes": 1621131264,
+      "seconds": 10.281,
+      "sha256": "3d1af06c2cfe107afadbde162fd82555c0414f95781658ff80a4f78f5d60f48b"
+    },
+    "RandicStatementAudit": {
+      "sampled_peak_rss_bytes": 1866002432,
+      "seconds": 12.546,
+      "sha256": "4b96df8e45431a41cd79cc14c1bc6af0052b1181c7eb44913f71b76d217e6932"
+    },
+    "RandicSun": {
+      "sampled_peak_rss_bytes": 1675235328,
+      "seconds": 11.797,
+      "sha256": "6197256e2d1f0ef8b2688e299861d7163e00a526dba51e5a1bdd3087b011699a"
+    },
+    "RandicSunDegrees": {
+      "sampled_peak_rss_bytes": 1509830656,
+      "seconds": 26.141,
+      "sha256": "fc3856ba83f31d3487c6af7069623f60167c358ae400a568b627839bb2ccb167"
+    },
+    "RandicTags": {
+      "sampled_peak_rss_bytes": 1552924672,
+      "seconds": 36.015,
+      "sha256": "78b65432e1de2a20ec94cea276b8450b3151f42287cb0509ecfa3a8f9b5d6459"
+    },
+    "RandicTarget": {
+      "sampled_peak_rss_bytes": 1524142080,
+      "seconds": 26.391,
+      "sha256": "63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204"
+    },
+    "RandicTests": {
+      "sampled_peak_rss_bytes": 308092928,
+      "seconds": 3.031,
+      "sha256": "619d0844f186dc88b6aa1b14815e7a2d1ba71a1aaa2ca20617a86b3638271a28"
+    },
+    "RandicThreshold": {
+      "sampled_peak_rss_bytes": 1187627008,
+      "seconds": 8.031,
+      "sha256": "e33620a01652f6ce3498fbcd0791fe6196c6f5337346e3c92a5893fd552f2d7d"
+    },
+    "RandicTinyDuo": {
+      "sampled_peak_rss_bytes": 1688911872,
+      "seconds": 10.282,
+      "sha256": "0e759693980fdd2577511b988d232282685584d075e8bfd785418f77c4a5d598"
+    },
+    "RandicTransfer": {
+      "sampled_peak_rss_bytes": 1651695616,
+      "seconds": 15.063,
+      "sha256": "e291634ac0a5d252eddf6be0371b42b5a6646770681da54ffe9f1d1ca9ac0d22"
+    },
+    "RandicTransport": {
+      "sampled_peak_rss_bytes": 1532821504,
+      "seconds": 7.281,
+      "sha256": "22b3a49f81a3d1a43e95f9921a680f61d5ca95102162e00f31f4f5b9d11f60d5"
+    },
+    "RandicTriangle": {
+      "sampled_peak_rss_bytes": 1704341504,
+      "seconds": 13.031,
+      "sha256": "13d001e6373be8a4f0a80971a193d4959d19a9e364433a92739e318fe8866178"
+    },
+    "RandicTriple": {
+      "sampled_peak_rss_bytes": 1519886336,
+      "seconds": 15.328,
+      "sha256": "0025a51548c870755723d4e05860c6a8eafcbcd005ec76666a6aba60cce4eea7"
+    },
+    "RandicValues": {
+      "sampled_peak_rss_bytes": 1589223424,
+      "seconds": 8.265,
+      "sha256": "441afefe5c7854c035e70d5b8fdc6d72e8b11f5dccad8cea8db50f574d95c574"
+    },
+    "RandicWitness": {
+      "sampled_peak_rss_bytes": 315633664,
+      "seconds": 15.36,
+      "sha256": "c5505165aabb95cdf66365d2981cf3d9bdc49688c6b12c4170620317ccf24488"
+    }
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "seconds": 512.438,
+  "start_utc": "2026-12-22T09:47:46.615084+00:00",
+  "verified": "Randic.maximal_randic : Randic.MaximalRandic"
+}

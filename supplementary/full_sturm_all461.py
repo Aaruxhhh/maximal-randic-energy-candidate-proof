@@ -13,7 +13,7 @@ if not __debug__:
     raise RuntimeError('Assertions required. Run without -O or -OO.')
 
 T = 1 << 28
-CSV_PATH = Path(__file__).with_name("cases.csv")
+CSV_PATH = (Path(__file__).resolve().parent.parent / "certificates" / "cases.csv")
 
 def build_rational_pair(E, B):
     s = len(B)

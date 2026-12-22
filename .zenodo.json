@@ -1,6 +1,6 @@
 {
   "title": "Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture",
-  "version": "v2.0.0",
+  "version": "v2.1.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -9,7 +9,7 @@
       "orcid": "0009-0006-0951-9644"
     }
   ],
-  "description": "For every finite connected simple graph, we establish the sun upper bound on Randić energy at odd order and the balanced double sun bound at even order. We characterize equality, including the order-three triangle exception. Lean 4.19.0 accepted the full theorem in a clean build of 92 project modules. The proof covers unbounded arm multiplicities using 461 finite certificate records. The finite checks use native evaluation and trust the Lean compiler and runtime through Lean.ofReduceBool. Aarush Rawal curated the AI-generated argument, code and formalization. Independent review is pending. The manuscript is licensed CC BY 4.0 and code is licensed MIT.",
+  "description": "We give the upper bounds for maximal Randić energy over finite connected simple graphs and characterize equality. The formalization includes uniqueness among trees and the triangle tie at order three. The proof handles unbounded arm counts using 461 certificate records. Lean 4.19.0 checks the theorem and corollaries with native evaluation, which trusts the compiler and runtime through Lean.ofReduceBool. Aarush Rawal curated the AI-generated argument, formalization and manuscript. Independent review is pending. Manuscript and reader’s guide CC BY 4.0, code MIT.",
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [

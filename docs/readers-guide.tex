@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{navy}{HTML}{17324A}
+\definecolor{teal}{HTML}{006F66}
+\definecolor{wash}{HTML}{E9F5F1}
+\usepackage[colorlinks=true,urlcolor=teal,pdfauthor={Aarush Rawal},pdftitle={A reader's guide to maximal Randic energy}]{hyperref}
+\makeatletter
+\def\ps@guide{\def\@oddhead{\color{teal}\sffamily\small Maximal Randić energy\hfil Reader's guide\quad 2.1.0}\def\@oddfoot{\hfil\thepage\hfil}}
+\makeatother
+\pagestyle{guide}
+\markright{\sffamily\small\color{navy}Maximal Randić energy \quad / \quad READER'S GUIDE \hfill 2.1.0 \quad}
+\setlength{\parskip}{7pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\lead}[2]{{\bfseries\color{teal}#1\par}\vspace{2pt}{\bfseries\LARGE\color{navy}#2\par}\vspace{5pt}}
+\newcommand{\topic}[1]{\par\smallskip{\large\bfseries\color{navy}#1\par}}
+\newcommand{\boxnote}[1]{\par\medskip\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{\color{navy}#1}}\par\endgroup}
+\newcommand{\source}[1]{\vfill{\color{teal}\hrule}\smallskip{\small\textbf{Follow the proof}\quad #1}}
+\newcommand{\E}{\mathcal E_R}
+\newcommand{\trn}[1]{\lVert #1\rVert_*}
+\begin{document}
+\lead{01 \quad THE QUESTION}{Which graph has the most energy?}
+{\large Aarush Rawal \quad\textcolor{teal}{/}\quad A companion to the preprint}
+
+Take a fixed number of dots. Join pairs with lines so that you can get from any dot to any other. No loops or repeated lines are allowed. Is it better to add as many edges as possible, or to arrange a few edges very carefully?
+
+Here the score depends on degrees. If a vertex \(i\) touches \(d_i\) edges, an edge from \(i\) to \(j\) gets weight \(1/\sqrt{d_i d_j}\). Put these weights in a symmetric matrix \(R\), with zero everywhere else. Its eigenvalues are real. Add their absolute values, counting repetitions, to get the Randić energy \(\E(G)\).
+
+\topic{Three vertices give a useful warning}
+A path has weights \(1/\sqrt2\) on both edges. Add the missing edge and all three weights become \(1/2\). A new edge changes old weights.
+\[
+\begin{array}{lcc}
+  &\text{Eigenvalues of }R&\E\\ \hline
+ \text{Path}&1,\ 0,\ -1&2\\
+ \text{Triangle}&1,\ -1/2,\ -1/2&2
+\end{array}
+\]
+That tie is the only exception to uniqueness up to relabeling.
+
+\topic{The winning shapes}
+For odd order \(2p+1\), start with a center and attach \(p\) two-edge paths. The result is a sun. For even order, join the centers of two suns by a single edge, splitting the arms as evenly as possible. The result is a balanced double sun.
+
+\boxnote{\textbf{Try six vertices.} Two centers leave four vertices for two arms. One arm on each side gives the six-vertex path, with energy \(2+\sqrt5\). The complete graph has eigenvalues \(1\) and five copies of \(-1/5\), hence energy \(2\).}
+\source{See the theorem and Section 1. The matrix is defined in \texttt{RandicSpectral.lean}. The graph constructions and quantified statement are in \texttt{RandicTarget.lean}.}
+\newpage
+\lead{02 \quad COMPRESSION}{Why the number of arms can disappear}
+A sun can have a million arms. They all attach to the same center and look identical. Linear algebra lets us keep the one direction that interacts with the center and calculate the contribution of the others exactly.
+
+\topic{First change the score}
+Scale the matrix to \(S=\sqrt2 R\). Write \(\trn S\) for its trace norm, the sum of its singular values. Symmetry makes this the sum of absolute eigenvalues. Define
+\[
+  \Delta(G)=n-\trn S=n-\sqrt2\,\E(G).
+\]
+At a fixed order, maximizing energy is equivalent to minimizing this deficit. An isolated two-vertex block with edge weight \(1\) has eigenvalues \(1,-1\). Removing it drops both \(n\) and the trace norm by two, leaving the deficit unchanged.
+
+\topic{An example with two arms}
+Call the two inner vertices \(a,b\), and the two tips \(a',b'\). Replace the coordinate vectors at \(a,b\) with their normalized sum and difference. Do the same for the tips.
+\[
+ \frac{e_a+e_b}{\sqrt2},\quad\frac{e_a-e_b}{\sqrt2}
+ \qquad
+ \frac{e_{a'}+e_{b'}}{\sqrt2},\quad\frac{e_{a'}-e_{b'}}{\sqrt2}.
+\]
+The center sees the sum. It has zero coupling to the difference because the two original weights agree. The two difference directions form exactly the isolated block above. Orthogonal changes of coordinates preserve eigenvalues.
+
+\boxnote{\textbf{With \(m\ge1\) arms}, the same argument removes \(m-1\) blocks. One effective arm remains. The coupling still depends on \(m\), so the proof must eventually control infinitely many possible weights.}
+
+For a sun with at least one arm, the remaining scaled matrix is the unit-weight three-vertex path. Its eigenvalues are \(\sqrt2,0,-\sqrt2\). Every such sun therefore has the same deficit \(\delta=3-2\sqrt2\).
+\source{Section 1 derives the compression identity and the even-order benchmark. See also \texttt{RandicPieces.lean} and \texttt{RandicExtremal.lean}.}
+\newpage
+\lead{03 \quad THE ANALYTIC STEP}{Why a large core loses}
+After the small cases, mark each leaf whose neighbor has degree two, together with that neighbor. Remove all these arms and the other leaves simultaneously. The remaining connected graph is the core. The marking uses the original degrees. Repeated pruning would change the problem.
+
+\topic{How little can a contender afford?}
+Call a graph competitive if it does at least as well as the benchmark of the same order. Its deficit is at most \(\delta\) at odd order and strictly below \(2\delta\) at even order. In decimal terms those thresholds are about \(0.172\) and \(0.343\).
+
+The proof expresses the trace norm through an integral of a logarithmic determinant. One can see the scalar idea from
+\[
+  |t|=\frac1\pi\int_0^\infty \log(1+t^2/x^2)\,dx .
+\]
+Summing over eigenvalues puts a product inside the logarithm. A determinant packages that product and allows comparisons using rows of a matrix.
+
+\topic{A shared neighbor has a cost}
+The estimates associate a local lower bound with each core vertex. Some vertices have a very small local bound. Among these light vertices, join two when they have a common neighbor in the core. A forest of such pairs contributes at least \(1/16\) per edge to the deficit, in addition to the local bounds.
+
+Why a forest? Order parents before children. Orthogonalizing a child row against preceding rows removes at least its projection onto the parent. Each child contributes once. Charging every pair in a cycle by this argument would count some effects twice.
+
+\boxnote{\textbf{For scale}, six forest edges already cost \(6/16=0.375\), more than the even-order allowance. Combining this estimate with the local costs and degree restrictions gives the nine-vertex bound.}
+
+The forest is an auxiliary graph. The original connected graph may contain cycles. The surviving core shapes include cycles and cycles with an attached path.
+\source{Sections 2--5 give the integral, the numerical estimates and the counting argument. In Lean see \texttt{RandicGlobalDeficit.lean}, \texttt{RandicCharge.lean} and \texttt{RandicBill.lean}.}
+\newpage
+\lead{04 \quad FINITE CERTIFICATES}{What the 461 records actually cover}
+Nine core vertices still allow arbitrarily many arms. A \emph{box} fixes the core, the direct leaves and an interval of allowed arm counts at each vertex. A single interval such as \([2,\infty)\) can represent infinitely many graphs.
+
+\topic{One bound for a whole interval}
+Section 6 constructs a symmetric matrix \(Y\) using bounds on the weights. Merely increasing entries need not increase the trace norm. Instead, random sign changes on rows and matching columns preserve the norm. The compressed matrix in ordinary units is an average of these signed copies of \(Y\). Convexity bounds its norm by \(\trn Y\).
+
+If the bound is too loose, the algorithm splits an interval and keeps both children. For example, the unbounded interval \([2,\infty)\) splits into \([2,5]\) and \([6,\infty)\). No integer falls between them.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{lrrr}
+\textbf{Core shape}&\textbf{Start}&\textbf{Split}&\textbf{Terminal}\\ \hline
+Path&65&162&227\\
+Cycle&21&10&31\\
+Three paths at one vertex&6&7&13\\
+Cycle with a tail&3&4&7\\ \hline
+Total&95&183&278
+\end{tabular}
+\end{center}
+Each split replaces one open box with two. So \(95+183=278\) terminal boxes, and \(183+278=461\) records. The 95 roots are included in those records.
+
+\topic{How a terminal box is checked}
+The certificate approximates a scaled \(Y\) by a signed sum of outer products of integer vectors. A term \(vv^\mathsf{T}\) costs exactly \(\sum_i v_i^2\) in trace norm. Lean checks the entrywise error and charges the full error allowance. The resulting strict bound rules out a tie anywhere in that box.
+
+\boxnote{The original root brackets and the signed Gram witnesses are two different checks. The Lean proof uses the signed Gram route for the final comparisons.}
+\source{Sections 6, 7 and 11. See \texttt{RandicWitness.lean}, \texttt{RandicCoverage.lean} and the data in \texttt{certificates/gram.txt}.}
+\newpage
+\lead{05 \quad READING THE EVIDENCE}{What to check for yourself}
+\topic{Start with the statement}
+Open \texttt{Proof/RandicTarget.lean}. Read the definition of \texttt{MaximalRandic} at the end. It takes any finite connected simple graph. The equations involving \(p\) and \(q\) fix its order and the balance of the double sun. There is no upper bound on the number of vertices.
+
+Next read \texttt{RandicStatementAudit.lean}. Its parity lemmas supply concrete benchmark sizes. They address a subtle question about universal statements. If no parameters met the equations, the comparison would say nothing for that order.
+
+\topic{Why the tree result follows}
+Both constructions are connected and have one fewer edge than vertices. Each is therefore a tree. A tree competitor is among the connected graphs already covered, and the triangle cannot be a tree. This proves uniqueness among trees at every positive order. At order at least four, every connected maximizer is a tree as well.
+
+\topic{Reproduce the proof}
+Follow \texttt{LEAN.md} to prepare Lean 4.19.0 and the pinned mathlib checkout. From the repository root, substituting the two paths, run
+\begin{verbatim}
+python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN
+\end{verbatim}
+The checker builds the project from source in an empty directory. The final line should read
+\begin{verbatim}
+Verified Randic.maximal_randic : Randic.MaximalRandic
+\end{verbatim}
+
+\boxnote{\textbf{Where trust enters.} Some finite computations run through Lean's native compiler. The dependency \texttt{Lean.ofReduceBool} records that choice. The compiler, runtime and imported libraries matter. A build cannot tell you whether the formal statement is the one intended by a historical paper.}
+
+The proof and code were generated with AI and curated by Aarush Rawal. Independent review is welcome, especially of the translation between the published conjecture and the formal definitions.
+\source{Compare Conjecture 2 on page 516 of \href{https://match.pmf.kg.ac.rs/electronic_versions/Match82/n2/match82n2_515-528.pdf}{Allem, Molina and Pastine (2019)} with \texttt{RandicComplete.lean} and \texttt{RandicCorollaries.lean}.}
+\end{document}

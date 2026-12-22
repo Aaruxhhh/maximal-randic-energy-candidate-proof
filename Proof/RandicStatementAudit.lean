@@ -1,7 +1,7 @@
 import RandicComplete
 open SimpleGraph Randic
 open scoped Classical
-namespace HostileAudit
+namespace RandicStatementAudit
 variable {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
 
 theorem odd (hc : G.Connected) (h : Fintype.card V % 2 = 1) :
@@ -37,8 +37,8 @@ theorem pair_ok (p q : ℕ) : (doubleSun p q).Connected := by
 #print axioms even
 #print axioms sun_ok
 #print axioms pair_ok
-end HostileAudit
-namespace HostileAudit
+end RandicStatementAudit
+namespace RandicStatementAudit
 theorem triangle_tie : energy (⊤ : SimpleGraph Three) = energy (sun 1) := by
   have h := sun_energy (p := 1) (by decide)
   rw [Gram.offset,if_pos (by decide)] at h
@@ -53,4 +53,4 @@ theorem orders (n : ℕ) (hn : 0 < n) :
   omega
 #print axioms triangle_tie
 #print axioms orders
-end HostileAudit
+end RandicStatementAudit

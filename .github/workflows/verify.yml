@@ -1,0 +1,54 @@
+name: Verify the Randić theorem
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Lean and prepare mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == "Windows" ]]; then
+            url=https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-pc-windows-msvc.zip
+            curl -fLsS "$url" -o "$RUNNER_TEMP/elan.zip"
+            unzip -q "$RUNNER_TEMP/elan.zip" -d "$RUNNER_TEMP/elan"
+            "$RUNNER_TEMP/elan/elan-init.exe" -y --default-toolchain none
+          else
+            curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(tr -d '\r\n' < lean-toolchain)"
+          elan which lean > lean-location.txt
+          git -c core.autocrlf=false clone --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git .lake/mathlib
+          cd .lake/mathlib
+          lake exe cache get
+      - name: Rebuild all modules and replay arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install psutil
+          python -I verification/test_checker.py
+          python -I check.py --mathlib .lake/mathlib --lean "$(tr -d '\r\n' < lean-location.txt)" --jobs 2 --report ci-result.json | tee ci-build.log
+          python -I supplementary/regressions.py
+          python -I supplementary/audit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-${{ matrix.os }}
+          path: |
+            ci-build.log
+            ci-result.json

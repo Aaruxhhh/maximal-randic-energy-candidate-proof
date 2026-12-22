@@ -2,7 +2,7 @@
 # Requires only Windows .NET Framework csc.exe (no Python or third-party packages).
 $ErrorActionPreference = 'Stop'
 $src = Join-Path $PSScriptRoot 'VerifyRandic.cs'
-$csv = Join-Path $PSScriptRoot 'cases.csv'
+$csv = Join-Path $PSScriptRoot '../certificates/cases.csv'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (-not (Test-Path -LiteralPath $csc)) {
     throw "Could not find csc.exe at $csc"

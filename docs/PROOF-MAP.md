@@ -1,6 +1,8 @@
 # Proof map and verification status
 
-**Lean has accepted the full target.** The proof declaration is [Randic.maximal_randic](RandicComplete.lean). There are no open mathematical obligations in its formal proof. The earlier list of open tasks in v1.1.0 is superseded.
+**Lean has accepted the full target.** The proof declaration is [Randic.maximal_randic](../Proof/RandicComplete.lean). There are no open mathematical obligations in its formal proof. The earlier list of open tasks in v1.1.0 is superseded.
+
+The [statement audit](../Proof/RandicStatementAudit.lean) and [corollaries](../Proof/RandicCorollaries.lean) derive the canonical parameter choices, equality equivalences and tree results from the original theorem. The [axiom list](../verification/claims.txt) includes these results.
 
 ## How the pieces fit
 
@@ -20,7 +22,7 @@ For no direct leaves the formal proof uses a determinant comparison with a linea
 
 ### Certificate coverage
 
-The 95 starting boxes include unbounded intervals of arm multiplicities. Splitting them produces 183 subdivision records and 278 terminal certificates. The total of 461 counts nodes in this proof tree. Each terminal certificate bounds a family of graphs.
+The 95 starting boxes include unbounded intervals of arm multiplicities. Splitting them produces 183 subdivision records and 278 terminal certificates. The total of 461 counts nodes in this subdivision forest. Each terminal certificate bounds a family of graphs.
 
 The decisive comparison uses signed sums of outer products from `gram.txt`. Lean checks integer inequalities for the approximation residual and the strict mass budget. The spectral estimate charges the full residual allowance, so the exact origin of the proposed integers is immaterial. `extensions.txt` supplies candidate relabelings. Lean checks the mappings, adjacency and relevant degree conditions. The graph classifier applies these finite checks to an arbitrary competitive graph.
 

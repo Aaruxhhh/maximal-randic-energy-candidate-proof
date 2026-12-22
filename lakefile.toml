@@ -1,0 +1,13 @@
+name = "Randic"
+version = "2.1.0"
+defaultTargets = ["Randic"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "Randic"
+srcDir = "Proof"
+roots = ["RandicActualBill", "RandicAnalytic", "RandicAnalyticExtended", "RandicArithmetic", "RandicArms", "RandicBare", "RandicBenchmark", "RandicBill", "RandicBipartite", "RandicBlock", "RandicBounds", "RandicBoxes", "RandicBridge", "RandicCertMass", "RandicCertificate", "RandicChain", "RandicCharge", "RandicCheck", "RandicCommon", "RandicComparison", "RandicComplete", "RandicComplex", "RandicCompressed", "RandicCorollaries", "RandicCorrection", "RandicCosts", "RandicCoverage", "RandicDecor", "RandicDelete", "RandicDeterminant", "RandicDirect", "RandicDouble", "RandicEquationThree", "RandicExtensions", "RandicExtremal", "RandicFamilies", "RandicFibers", "RandicForest", "RandicForestCheck", "RandicGainIntegral", "RandicGlobalDeficit", "RandicGlobalLog", "RandicGram", "RandicGramTests", "RandicGraphDeficit", "RandicGrow", "RandicIntegral", "RandicLayout", "RandicLeaf", "RandicLift", "RandicMany", "RandicMarkedDegrees", "RandicMatch", "RandicModel", "RandicNoLeaves", "RandicNormalize", "RandicOne", "RandicOrient", "RandicOrnDegrees", "RandicOrnament", "RandicPendant", "RandicPieces", "RandicPrune", "RandicQuadratic", "RandicRatios", "RandicReduction", "RandicRegular", "RandicReindex", "RandicReplay", "RandicResolved", "RandicRooting", "RandicRows", "RandicScaled", "RandicSchur", "RandicSite", "RandicSix", "RandicSlots", "RandicSmall", "RandicSparse", "RandicSpectral", "RandicSpider", "RandicStatementAudit", "RandicSun", "RandicSunDegrees", "RandicTags", "RandicTarget", "RandicTests", "RandicThreshold", "RandicTinyDuo", "RandicTransfer", "RandicTransport", "RandicTriangle", "RandicTriple", "RandicValues", "RandicWitness"]

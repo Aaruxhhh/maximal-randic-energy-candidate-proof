@@ -27,7 +27,8 @@ theorem sweep_sound {ls : List String} {todo : List Box}
           rcases divide_covers hd hp with h|h
           · exact children.1 p h
           · exact children.2.1 p h
-      · obtain ⟨hc,hr⟩ := Bool.and_eq_true_iff.mp ok
+      · obtain ⟨_,ok'⟩ := Bool.and_eq_true_iff.mp ok
+        obtain ⟨hc,hr⟩ := Bool.and_eq_true_iff.mp ok'
         exact ⟨fun _ h => ⟨B,rfl,h,sound hc⟩,ih hr⟩
 
 theorem all_envelopes : ∀ B ∈ starts, Safe B := sweep_sound checked.2.2

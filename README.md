@@ -1,44 +1,65 @@
 # Maximal Randić energy of connected graphs
 
-**v2.0.0 · Lean 4.19.0**  
-[Read the paper](randic-proof.pdf) · [Final theorem](RandicComplete.lean) · [Reproduce the build](LEAN.md) · [Verification transcript](full-build.log)
+**v2.1.0 · local preprint · Lean 4.19.0**
 
-Among finite connected simple graphs of a given order, a sun maximizes Randić energy at odd order and a balanced double sun does so at even order. The maximizer is unique up to isomorphism except at order three, where the triangle ties the three-vertex path.
+[Five-page reader’s guide](docs/readers-guide.pdf) · [Paper](randic-proof.pdf) · [Reproduction](LEAN.md) · [Build report](verification/build.json)
 
-This is the sun and balanced double sun conjecture attributed to [Gutman, Furtula and Bozkurt](https://doi.org/10.1016/j.laa.2013.06.010), stated as [Conjecture 2 by Allem, Molina and Pastine](https://match.pmf.kg.ac.rs/electronic_versions/Match82/n2/match82n2_515-528.pdf#page=2).
+Which connected graph on a fixed number of vertices has the most Randić energy? For odd order, take a center and attach two-edge arms. For even order, join two centers and split the arms as evenly as possible. These graphs are called a **sun** and a **balanced double sun**.
 
-## What Lean verified
+The maximizer is unique up to relabeling except at order three. The three-vertex path and the triangle both have energy 2. Among trees, the maximizer is unique at every positive order. Every connected maximizer on at least four vertices is a tree.
 
-```lean
-Randic.maximal_randic : Randic.MaximalRandic
+The upper bounds are [Conjecture 2, page 516, Allem, Molina and Pastine (2019)](https://match.pmf.kg.ac.rs/electronic_versions/Match82/n2/match82n2_515-528.pdf#page=2), attributed there to [Gutman, Furtula and Bozkurt (2014)](https://doi.org/10.1016/j.laa.2013.06.010). The equality classification is an additional result. See the [statement audit](docs/STATEMENT-AUDIT.md) for the scope and limits of that attribution.
+
+## How the proof works
+
+```mermaid
+flowchart TD
+  A["Finite connected simple graph"] --> B["Remove pendant pieces and compress repeated arms"]
+  B --> C["Bound the energy deficit using local costs and a forest"]
+  C --> D["A competitive core has at most nine vertices"]
+  D --> E["Handle benchmark shapes and small cases directly"]
+  D --> F["95 starting boxes for the remaining possibilities"]
+  F --> G["183 splits give 278 terminal boxes"]
+  G --> H["Check signed Gram bounds with integer arithmetic"]
+  H --> I["Sharp upper bounds and equality cases"]
+  E --> I
 ```
 
-The [target](RandicTarget.lean) and [energy definition](RandicSpectral.lean) match v1.1.0 byte for byte. A clean build compiled 92 modules and checked 106 axiom reports. The argument handles graphs with cycles and has no upper limit on graph order.
+The 461 records describe a subdivision with 183 internal nodes and 278 leaves. Intervals can be unbounded. The theorem has no upper limit on graph order.
 
-The finite certificate covers 95 starting boxes with 183 subdivisions and 278 terminal records. Lean proves that the subdivisions cover every admissible assignment. Signed Gram certificates establish the strict spectral bounds for the terminal boxes. [Follow the proof](STATUS.md).
+## What to inspect
+
+| Question | Where to look |
+|---|---|
+| What is being measured? | [Matrix and energy](Proof/RandicSpectral.lean) |
+| What did Lean prove? | [Original target](Proof/RandicTarget.lean) and [final theorem](Proof/RandicComplete.lean) |
+| Are the benchmarks admissible? | [Statement audit](Proof/RandicStatementAudit.lean) |
+| When does equality hold? | [Equality and tree proofs](Proof/RandicCorollaries.lean) |
+| How do the finite checks work? | [Witness checker](Proof/RandicWitness.lean), [coverage](Proof/RandicCoverage.lean) and [corruption tests](Proof/RandicGramTests.lean) |
+| How do the lemmas fit together? | [Proof map](docs/PROOF-MAP.md) |
 
 ## Reproduce
 
-With Python 3.10 or newer, Lean 4.19.0 and a compiled mathlib v4.19.0 checkout, run
+With Python 3.10+, Git, Lean 4.19.0 and the pinned compiled mathlib checkout, run
 
 ```sh
-python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 4
+python -I check.py --mathlib PATH_TO_MATHLIB --lean PATH_TO_LEAN --jobs 4 --report local-result.json
 ```
 
-The verifier builds in an empty directory. The expected last line is `Verified Randic.maximal_randic : Randic.MaximalRandic`. See [setup instructions](LEAN.md) for details.
+The verifier builds 95 modules in an empty directory, checks the type of the final proof and compares 121 axiom reports with a [fixed list](verification/claims.txt). See [setup](LEAN.md), the [transcript](verification/full-build.log) and the [Windows and Linux workflow](.github/workflows/verify.yml). This local revision has no hosted CI results.
 
-## Trust and review
+The finite proof uses native evaluation. The final theorem depends on `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`. Verification relies on the compiler, runtime and imported libraries. Independent mathematical review is pending. No claim of priority is made.
 
-The [final dependency report](RandicComplete.log) lists `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`. The finite computations use `native_decide` and trust Lean’s compiler and runtime. There are no project-specific axioms or proof placeholders.
+## A note from Aarush
 
-[Additional audit](HOSTILE-AUDIT.md) · [Axiom reports](RandicCheck.log) · [Changes](CHANGELOG.md)
+I started this because I was curious how far I could get with a maths problem that people had already spent years on. At first, getting an answer sounded like the hard part. Then I had an answer and no idea how to tell if it was right.
 
-[Aarush Rawal](https://orcid.org/0009-0006-0951-9644) curated the AI-generated argument, formalization and code. Independent review is pending. No priority claim is made. Section 12 of the manuscript discusses overlapping work.
+That’s what got me interested in Lean. I kept asking what could go wrong, especially with the cases that were too big to check by hand. If you spot a mistake or get stuck trying to run the proof, I’d really like to hear about it.
 
-## Citation and licensing
+[Aarush Rawal](https://orcid.org/0009-0006-0951-9644) directed the investigation and curated the materials. Generative AI produced the argument, manuscript, formalization and code. [Questions and corrections](https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof/issues) are welcome.
 
-Aarush Rawal (2026). *Maximal Randić Energy of Connected Graphs* (v2.0.0). Zenodo. [10.5281/zenodo.25520523](https://doi.org/10.5281/zenodo.25520523)
+## Citation and license
 
-[Zenodo DOI for all versions](https://doi.org/10.5281/zenodo.25460174) · [Citation metadata](CITATION.cff) · [License](LICENSE)
+This local revision has no DOI of its own. The previous archived release is [v2.0.0 on Zenodo](https://doi.org/10.5281/zenodo.25520523). Cite the version you actually used.
 
-The manuscript is available under CC BY 4.0 and the code under MIT. Cite the specific archived version you used.
+[Citation metadata](CITATION.cff) · [Changes](CHANGELOG.md) · [Manuscript and guide CC BY 4.0, code MIT](LICENSE)

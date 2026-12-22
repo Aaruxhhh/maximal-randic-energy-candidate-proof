@@ -1,7 +1,7 @@
 import RandicReplay
 namespace Randic
 
-def rows : List String := csvLines (include_str "cases.csv")
+def rows : List String := csvLines (include_str "../certificates/cases.csv")
 
 def terminalRows := rows.filter fun r => (r.splitOn ",pass,").length == 2
 def certificateOK : Bool :=

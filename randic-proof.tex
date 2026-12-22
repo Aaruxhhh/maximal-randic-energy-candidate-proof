@@ -4,7 +4,7 @@
 \definecolor{ink}{HTML}{132F48}
 \definecolor{accent}{HTML}{006960}
 \usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
-pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
+pdfauthor={Aarush Rawal},pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{1.3em}
@@ -12,8 +12,8 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \raggedbottom
 \makeatletter
 \def\ps@note{%
-  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Version 2.0.0\enspace / \enspace computer-assisted proof}%
-  \def\@oddfoot{\color{ink}\sffamily\small Maximal Randić energy of connected graphs\hfil\href{https://doi.org/10.5281/zenodo.25520523}{doi:10.5281/zenodo.25520523}\hfil\thepage}%
+  \def\@oddhead{\color{ink}\sffamily\small Spectral graph theory\hfil Version 2.1.0\enspace / \enspace computer-assisted proof}%
+  \def\@oddfoot{\color{ink}\sffamily\small Maximal Randić energy of connected graphs\hfil Local preprint\hfil\thepage}%
   \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{note}
@@ -32,6 +32,36 @@ pdftitle={Maximal Randic energy of connected graphs}]{hyperref}
 \heading{Maximal Randić energy of connected graphs}
 \textit{A computer-assisted proof and Lean 4 formalization of the Gutman--Furtula--Bozkurt conjecture}
 
+{\large Aarush Rawal}\quad\href{https://orcid.org/0009-0006-0951-9644}{ORCID 0009-0006-0951-9644}
+
+{\small\href{https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof/issues}{Correspondence and corrections via GitHub Issues}\hfill Preprint, version 2.1.0}
+
+\sub{Abstract}
+Which connected graph on a fixed number of vertices has the largest sum of absolute eigenvalues of its normalized adjacency matrix? We prove the upper bounds in Conjecture 2 of Allem, Molina and Pastine, attributed to Gutman, Furtula and Bozkurt. For odd order the extremal graph is a sun. For even order it is a balanced double sun. We characterize all equality cases up to isomorphism. The sole additional maximizer is the triangle at order three. The proof separates repeated pendant paths from a connected core. A determinant integral bounds the energy deficit in terms of local contributions and pairs of vertices with a common neighbor. This bounds the core of a competitive graph by nine vertices, even in the presence of cycles. Convexity reduces unbounded arm counts to a finite family of matrix inequalities. We supply integer certificates and a Lean 4 formalization with native evaluation. The tree result follows by restricting the equality characterization.
+
+{\small\textbf{Keywords}\quad Randić energy, spectral graph theory, extremal graphs, Lean 4.\\
+\textbf{MSC 2020}\quad 05C50 (primary), 05C35 (secondary).}
+
+\sub{Introduction}
+The Randić matrix weights an edge according to the degrees at both ends. Adding an edge therefore changes the weights of other edges as well. Even deciding whether a cycle can help calls for a comparison that accounts for these changes. Here the comparison comes from a bound on the energy lost relative to a linear function of the order.
+
+\sub{Earlier results}
+{\small
+\begin{tabular}{@{}p{0.45\linewidth}p{0.51\linewidth}@{}}
+\textbf{Source} & \textbf{Scope relevant here}\\[3pt]
+Das and Sun [7] & Starlike trees of odd order\\
+Allem, Molina and Pastine [2] & Bounds using nullity, including odd starlikes\\
+Gao [8] & Generalized double suns of odd order\\
+Zhao, Shao and Gao [3] & Coral trees\\
+Yin [4] & Kragujevac-like trees\\
+This paper & All finite connected simple graphs
+\end{tabular}}
+
+\sub{Guide to the proof}
+The next page states the result. Sections 1--6 give the reduction. Sections 7--10 describe a supplementary root-count computation. Section 11 explains the signed Gram certificates used in the formal proof. Section 12 discusses related work, contributions and verification limits.
+
+\newpage
+\heading{Definitions and main theorem}
 For a simple connected graph \(G\) on \(n\ge2\) vertices, let \(d_v\) be the degree of \(v\).
 The Randić matrix \(R\) has entry \(1/\sqrt{d_v d_w}\) on an edge \(vw\) and zero elsewhere.
 Write \(\tn{\cdot}\) for the sum of the singular values. The Randić energy is
@@ -74,9 +104,14 @@ For every finite simple connected graph \(G\),
    &\quad\Longrightarrow\quad \RE(G)\le\RE(D_{p,q}).
  \end{aligned}\quad}
 \]
-Here \(p,q\) are nonnegative integers. Equality requires the indicated graph up to isomorphism, except at \(n=3\), where \(K_3\) also attains the maximum.
+Here \(p,q\) are nonnegative integers. Equality holds if and only if \(G\) is isomorphic to the indicated graph or \(n=3\) and \(G\cong K_3\).
 
-The target is Conjecture 2 of Allem, Molina and Pastine [2], attributed to Gutman, Furtula and Bozkurt [1]. Section 1 computes the benchmark energies directly. Earlier partial results include starlike trees of odd order [2], coral trees [3] and Kragujevac-like trees [4].
+The bounds are Conjecture 2 on p.~516 of [2], attributed there to [1]. The equality characterization is an additional conclusion. Isomorphisms preserve energy by simultaneous permutation of rows and columns. Section 1 checks the tie directly.
+
+\sub{Corollaries}
+\lbl{Trees} Among trees of every positive order, the indicated tree is the unique maximizer up to isomorphism. Indeed, each benchmark is connected and has one fewer edge than vertices. Restriction to trees excludes the triangle.
+
+\lbl{Connected maximizers} For \(n\ge4\) every maximizer is a tree. A maximizer must attain the bound since the benchmark is admissible. The equality characterization then leaves only its isomorphism class.
 
 \sub{How the proof works}
 Scale by \(\sqrt2\) and consider the deficit
@@ -87,12 +122,9 @@ The sun has deficit \(\delta\) for \(p\ge1\), and the balanced double sun has de
 
 For a graph competitive with the conjectured extremizer, the core has at most nine vertices. The multiplicities of pendant paths can still be arbitrarily large. Convexity turns whole intervals of multiplicities, including unbounded intervals, into individual matrix inequalities. The final check uses only integers and rational numbers.
 
-\smallskip
-{\small\color{ink}\textbf{Status and provenance.} Aarush Rawal (ORCID 0009-0006-0951-9644) curated the AI-generated argument and code. Lean verified the theorem with native computation (Section 11). External review is pending. No priority claim is made.}
-
 \newpage
 \heading{1. Pendant paths and the benchmark energies}
-The sole graphs on one and two vertices are \(S_0\) and \(D_{0,0}\), of energies 0 and 2. At order three \(P_3=S_1\) and \(K_3\) have respective \(R\)-spectra
+The sole connected graphs on one and two vertices are \(S_0\) and \(D_{0,0}\), of energies 0 and 2. At order three \(P_3=S_1\) and \(K_3\) have respective \(R\)-spectra
 \(\{1,0,-1\}\) and \(\{1,-1/2,-1/2\}\), both giving energy 2.
 
 For \(n\ge4\), mark each leaf with a degree-two neighbor together with that neighbor as an \emph{arm}. Two leaves sharing such a neighbor force \(P_3\), so the pairs are disjoint. Adjacent arms force \(P_4=D_{1,0}\), which we set aside.
@@ -385,12 +417,12 @@ Any competitive graph outside the analytic cases belongs to a starting box and h
 
 \newpage
 \heading{9. Reproduction and second check}
-The three companion files are \file{verify.py}, \file{audit.py} and \file{cases.csv}. Both programs use only the Python standard library. With Python 3.10 or newer, in their directory run
+From the repository root, run the two supplementary programs with Python 3.10 or newer. Both use only the standard library.
 \begin{verbatim}
-python -I verify.py
-python -I audit.py
+python -I supplementary/verify.py
+python -I supplementary/audit.py
 \end{verbatim}
-The first program regenerates the CSV. To check the supplied CSV without rewriting it, run the second program alone. Neither program uses a numerical eigenvalue library. Every comparison on which acceptance depends is an integer or rational comparison.
+The first writes \file{generated-cases.csv} beside the script. The second reads the supplied CSV in the certificates directory. Neither program uses a numerical eigenvalue library. Every comparison on which acceptance depends is an integer or rational comparison.
 
 \lbl{Reading the CSV} Core vertices are numbered from zero. Each triple in \file{intervals} specifies \((a_i,b_i,u_i)\), with \file{None} denoting infinity. The energy and target columns contain integers scaled by \(T=2^{28}\). The final column lists the \(x_j\) from Section 8. A split records the need for a finer upper bound. It is not a graph counterexample.
 
@@ -432,7 +464,7 @@ The revised C\# verifier checks inertia and Faddeev--LeVerrier with Descartes' r
 \newpage
 \heading{11. Formal proof in Lean 4}
 \sub{Statement and coverage}
-The declaration \file{Randic.maximal\_randic} in \file{RandicComplete.lean} proves the proposition \file{Randic.MaximalRandic} from version 1.1.0. It quantifies over finite connected simple graphs and includes both equality implications and the exception at order three. The proof handles small orders, marks the pendant pieces and proves the core reduction. For competitive graphs with at least two core vertices, it proves the nine-vertex bound and checks the possible shapes by extending partial vertex labelings.
+In \file{RandicComplete.lean}, the theorem \file{Randic.maximal\_randic} proves the original proposition \file{Randic.MaximalRandic} from version 1.1.0. It quantifies over finite connected simple graphs and includes both equality implications and the exception at order three. The proof handles small orders, marks the pendant pieces and proves the core reduction. For competitive graphs with at least two core vertices, it proves the nine-vertex bound and checks the possible shapes by extending partial vertex labelings.
 
 \sub{From the determinant to the local charges}
 The formal proof obtains the forest gain by integrating a lower bound on the squared row correlation divided by \(x^2\). Each light edge admits a parameter \(a\in\{1,2,4\}\) with lower bound \(ax^2/(4(a^2+x^2)^2)\), whose integral is \(\pi/16\). Without direct leaves, a determinant comparison at the cubic threshold replaces the interlacing argument. The proof with direct leaves uses the arctangent integral to bound the correction. These estimates imply the payment inequality used in the structural reduction.
@@ -449,13 +481,29 @@ A signed rank-one term has trace norm \(\|v_j\|_2^2\). Each matrix unit has trac
 The checked budget is strictly below the scaled comparison threshold. Lean proves coverage from the 95 starting boxes through 183 splits to 278 terminal certificates, including unbounded intervals. This route bypasses the conditional root-counting argument in \file{RandicBridge.lean}.
 
 \sub{Reproduction and trust}
-Run \file{python -I check.py} with the paths described in \file{LEAN.md}. The clean build used Lean and mathlib 4.19.0, compiled 92 modules and checked 106 axiom reports. The theorem depends on \file{propext}, \file{Classical.choice}, \file{Quot.sound} and \file{Lean.ofReduceBool}. The last dependency means the finite checks using \file{native\_decide} trust the Lean compiler and runtime. The analytic deficit and local charge results use the first three alone.
+Run \file{python -I check.py} with the paths described in \file{LEAN.md}. The clean build used Lean and mathlib 4.19.0, compiled 95 modules and checked 121 axiom reports. The theorem depends on \file{propext}, \file{Classical.choice}, \file{Quot.sound} and \file{Lean.ofReduceBool}. The last dependency means the finite checks using \file{native\_decide} trust the Lean compiler and runtime. The analytic deficit and local charge results use the first three alone.
 
 \newpage
-\heading{12. Related work and references}
+\heading{12. Related work and contributions}
+\sub{Scope of the claim}
+We use the published formulation of [2]. The tree formulation appears, for example, in [8]. We have not verified the exact wording of the conjecture in the full text of [1]. No priority claim is made.
+
 Two further public projects overlap with parts of the argument. The November 2026 note [5] derives necessary leaf and minimum-degree conditions. The formalization [6] treats several families, including the optimal balance of double suns, and identifies remaining cases with several high-degree vertices. We cite these results separately from the all-graph theorem. The formal proof in this release uses the Lean sources and certificates described in Section 11.
 
-\sub{References}
+\sub{New formal consequences}
+The module \file{RandicCorollaries.lean} proves both directions of the equality statements. To prove that the benchmarks are trees, assign each vertex except one root to its parent along an arm or across the central edge. This covers every edge with at most \(n-1\) pairs. Connectivity supplies the reverse inequality. For a tree on three vertices, the edge count excludes \(K_3\). The proof of \file{maximizer\_is\_tree} compares a maximizer with a connected benchmark on a possibly different vertex type of the same size.
+
+\sub{Contributions and review}
+Aarush Rawal directed the investigation, requested repeated checks and curated the materials. Generative AI produced the arguments, manuscript, Lean code and computational tools. The formal result depends on the trust assumptions in Section 11. Independent mathematical review is pending.
+
+\sub{Author's note}
+I started this because I was curious how far I could get with a maths problem that people had already spent years on. I kept wondering, “How would I know if the AI got it wrong?” That's what got me interested in Lean. If you find a gap or a part that's hard to follow, I'd really like to hear about it.
+
+\sub{Availability}
+This local revision builds on \href{https://doi.org/10.5281/zenodo.25520523}{v2.0.0 on Zenodo}. That DOI identifies the earlier release. The accompanying repository includes the complete Lean sources, certificate data, a reader's guide and a machine-readable build report.
+
+\newpage
+\heading{References}
 {\small
 [1] I. Gutman, B. Furtula and Ş. B. Bozkurt, \href{https://doi.org/10.1016/j.laa.2013.06.010}{On Randić energy}, \textit{Linear Algebra and its Applications} \textbf{442} (2014), 50--57.
 
@@ -468,5 +516,8 @@ Two further public projects overlap with parts of the argument. The November 202
 [5] mxym/math, \href{https://github.com/mxym/math/pull/64}{Bound Randić energy by minimum degree and by leaf count}, GitHub pull request 64, November 2026.
 
 [6] din-G-ZHen, \href{https://github.com/din-G-ZHen/randic-energy-lean4/tree/20294c7c1298c2a67c7f355e434541fcc8250b62}{A sharp asymptotic upper bound for the Randić energy of connected graphs and partial resolution of the Gutman--Furtula--Bozkurt conjecture}, GitHub, November 2026.
+[7] K. Das and S. Sun, \href{https://doi.org/10.13001/1081-3810.3263}{Extremal graph on normalized Laplacian spectral radius and energy}, \textit{Electron. J. Linear Algebra} \textbf{29} (2015), 237--253.
+
+[8] W. Gao, \href{https://doi.org/10.21136/CMJ.2021.0463-20}{The Randić energy of generalized double sun}, \textit{Czechoslovak Math. J.} \textbf{72} (2022), 285--312.
 }
 \end{document}

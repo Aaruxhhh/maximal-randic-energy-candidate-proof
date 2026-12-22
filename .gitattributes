@@ -1,4 +1,4 @@
 # Preserve proof sources, certificates and transcripts byte for byte.
-* -text
+* -text whitespace=cr-at-eol
 *.pdf binary
 *.png binary

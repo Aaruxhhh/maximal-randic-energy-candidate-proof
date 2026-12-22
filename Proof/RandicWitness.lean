@@ -34,6 +34,15 @@ def check (B : Box) (cs : List Col) : Bool :=
     (List.finRange B.dim).all fun i =>
       (List.finRange B.dim).all fun j => near (ratio B i j) (dot cs i j)
 
+/-- Reject invalid signs, unparsable integers and wrong dimensions before decoding. -/
+def validRow (n : Nat) (r : String) : Bool :=
+  let cols := r.splitOn ";"
+  cols.length == n && cols.all fun col =>
+    match col.splitOn "," with
+    | [] => false
+    | sign :: xs => (sign == "+" || sign == "-") && xs.length == n &&
+        xs.all fun x => x.toInt?.isSome
+
 def sweep : List String → List Box → Bool
   | [],todo => todo.isEmpty
   | _::_,[] => false
@@ -42,9 +51,9 @@ def sweep : List String → List Box → Bool
       match divide B.cells (chosen B.cells) with
       | none => false
       | some (a,b) => sweep rs (⟨B.g,a⟩::⟨B.g,b⟩::bs)
-    else check B (parse r) && sweep rs bs
+    else validRow B.dim r && (check B (parse r) && sweep rs bs)
 
-def data := (include_str "gram.txt").trim.splitOn "\n" |>.map String.trim
+def data := (include_str "../certificates/gram.txt").trim.splitOn "\n" |>.map String.trim
 theorem checked : data.length = 461 ∧ (data.filter (· != "-")).length = 278 ∧
     sweep data starts = true := by native_decide
 #print axioms checked

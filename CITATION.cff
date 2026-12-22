@@ -1,11 +1,9 @@
 cff-version: 1.2.0
-message: "Use this DOI to cite version 2.0.0."
+message: "Local preprint v2.1.0. Cite this version by author, title and version. No DOI has been assigned."
 title: "Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture"
-version: "2.0.0"
-date-released: "2026-12-22"
+version: "2.1.0"
 authors:
   - family-names: "Rawal"
     given-names: "Aarush"
     orcid: "https://orcid.org/0009-0006-0951-9644"
-doi: "10.5281/zenodo.25520523"
 repository-code: "https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof"

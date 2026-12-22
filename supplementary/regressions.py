@@ -15,7 +15,7 @@ def require(ok, msg):
 
 def csv_test():
     a = run_path(str(home/'audit.py'))
-    with (home/'cases.csv').open(encoding='utf8',newline='') as stream:
+    with (home.parent/'certificates'/'cases.csv').open(encoding='utf8',newline='') as stream:
         rows = list(csv.DictReader(stream))
     def test(r):
         a['schema'](r)

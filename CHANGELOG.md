@@ -1,5 +1,9 @@
 # Release history
 
+## v2.1.0 · Local preprint
+
+The [combined revision](RELEASE-NOTES.md) adds the equality converses, sharp tree result, maximizer classification, integrated audit, stricter Gram checks, reproducible build workflow and reader’s guide. It includes the planned v2.0.1 fixes.
+
 ## [v2.0.0](https://doi.org/10.5281/zenodo.25520523) — Complete Lean formalization
 
 - Proves the original all-graph target, including equality and the order-three exception.

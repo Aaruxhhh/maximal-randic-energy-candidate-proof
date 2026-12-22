@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys,os,subprocess,hashlib,re
+os.chdir(Path(__file__).resolve().parent.parent / 'Proof')
 home=Path(os.environ['LOCALAPPDATA'])/'WilsonLean419'
 ml=home/'mathlib'
 lean=home/'lean-4.19.0-windows/bin/lean.exe'

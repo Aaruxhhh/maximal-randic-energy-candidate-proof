@@ -28,7 +28,7 @@ def deg (g : Shape) (b : List Bool) (i : New g) :=
     (List.ofFn fun j : Fin g.n => if edge g b i (some j) then 1 else 0).sum
 
 def glist := (List.range' 2 7).flatMap shapes
-def hints := ((include_str "extensions.txt").trim.splitOn "\n").map (fun s => s.trim.splitOn ";")
+def hints := ((include_str "../certificates/extensions.txt").trim.splitOn "\n").map (fun s => s.trim.splitOn ";")
 def hint (g : Shape) (b : List Bool) :=
   let row := hints[glist.idxOf g]?.getD []
   let m := b.foldl (fun a bit => 2*a + bit.toNat) 0

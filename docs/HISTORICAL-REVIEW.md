@@ -1,6 +1,6 @@
 # Historical audit of v1.0.1
 
-This report predates the v1.1.0 Lean work. See [verification status](STATUS.md) for the subsequent build.
+This report predates the v1.1.0 Lean work. See [verification status](PROOF-MAP.md) for the subsequent build.
 
 **Verdict.** I found a reproducible error in the supplementary C# verification, two overbroad statements in the manuscript, and several problems with how the scope of the checks was described. I found no counterexample to the theorem or unresolved gap in the all-graphs reduction during this review. This is an AI audit. External mathematical review remains outstanding.
 

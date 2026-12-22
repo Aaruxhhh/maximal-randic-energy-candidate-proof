@@ -1,0 +1,224 @@
+2026-12-22T09:47:46.615084+00:00 Windows-11-10.0.26300-SP0 Python 3.12.10 jobs 4
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b and 8 clean pinned dependencies
+Input manifest SHA256 eea1a79f2d7e768cf511014564c33e58794984aaa8f82c09b1773795e42fd17e
+Accepted RandicBoxes 9474eb839d9c6b22470f319d57362580df9ee4585ea0fe2171db0762f099861f
+Accepted RandicCommon 5ab40dd067eef8ccbb680245ae05c7c951fed988361685dc15a1ca9c0085c041
+Accepted RandicSpectral 893a6c382c98496a77a9d8479dbfe1c778cd2dfb54532c72fe3bacafde004b8d
+Accepted RandicAnalyticExtended 7a2d593c7f73c10ea67f0e984282b1b132f36247b262747692f1d1e67b045909
+Accepted RandicArithmetic 1c53dcb446f354017cd5142d1a835b401b1dd1fc937325ad2aae48376a87bfa7
+Accepted RandicForest 7b3dd33e22bb06f8403caca872439396f6ce35c4a0db39841e650d154a8520e8
+Accepted RandicAnalytic b9d7bd2d42c6db1c03c91a8940067acddc09354521162679f3a462d318513f10
+Accepted RandicLayout dc9b68a57c7bf9c59649fd26a3f23947a6a875cc4f0bb76b53d761d29c21c17c
+Accepted RandicReplay 2161c33510caed8dfffae2ad0a09d33d6355ecad66f847b62269c08e487dd014
+Accepted RandicIntegral ef2ba595c8c4fc4c039e015e00a5222f36a80a952676d6793537b7a6d26f3f98
+Accepted RandicFibers 63ff6f9bd4f7bcb463aff1d9b6579d420c7e32d1d7efd5c72d083d9f502d0284
+Accepted RandicTransfer e291634ac0a5d252eddf6be0371b42b5a6646770681da54ffe9f1d1ca9ac0d22
+Accepted RandicNormalize ac1b07f484d33baca9732c2d63f1b24b1714f1255231f98beaf9b604326305bb
+Accepted RandicReduction 8dc28d481d915298c8f21e88538c9e78d5a65210b49f8cf2149b4a187ae35172
+Accepted RandicTarget 63ed14fb5a9a4c60748de8db212db0011e6c666ce4ed930d1f2dd55b8c5b2204
+Accepted RandicExtensions 78d7a005565d1df853c13a99cfc6e3b76f02abd867d908fe029497bafb9e7aa9
+Accepted RandicWitness c5505165aabb95cdf66365d2981cf3d9bdc49688c6b12c4170620317ccf24488
+Accepted RandicRatios 3804daa51a4966da39ed6df0774742384a764aa45bbb31ebcbdf9b33eca046c1
+Accepted RandicCertificate d51fb6498e110a7d5deff994eaa24737bbf1bcf4493db80780c3517dd0016318
+Accepted RandicTags 78b65432e1de2a20ec94cea276b8450b3151f42287cb0509ecfa3a8f9b5d6459
+Accepted RandicDeterminant e6c10e8df60a6f6c37abe532ea9d879ca07942ec7d2fd8c8cb885af6afc3aa88
+Accepted RandicGainIntegral c758f2f7a89ae35d2236a61f35b1f05932157cb9dfcaf37e83ab67d73f11013f
+Accepted RandicBipartite 0eb51f1651be29bd3fc0ab23841e400b66c1798e794c14d793ced5d22ec785d0
+Accepted RandicBlock 62b313de28b7fbdd59d20e12f80767c22e44d1739b7f11c4d4fe3a6c4c5ffabf
+Accepted RandicReindex 716bd62b2d3d50aa097960d2245dcbfa32b34bfd9e773109385787df13f101e3
+Accepted RandicPendant 8d737efe4c0882906e91b94e1d3257f25fb06006e5e767fd2132f7e4e4c27684
+Accepted RandicGramTests bdb08f396d0cdedde54aad84edfb33e3e2956eb0225169ba908ea702afdf5a21
+Accepted RandicTests 619d0844f186dc88b6aa1b14815e7a2d1ba71a1aaa2ca20617a86b3638271a28
+Accepted RandicSunDegrees fc3856ba83f31d3487c6af7069623f60167c358ae400a568b627839bb2ccb167
+Accepted RandicBounds 660f83a1aa7e9124befea5d4ebcf16402a795a2aa107189faf97bba4037f8c82
+Accepted RandicCorrection 5e57da4b50b3e92b6442936b3342a746e12ed043b599dc744fc1062fa4f0ba33
+Accepted RandicComplex 2d7b96c616fc301491857e2983b0578fb5d56dfdc48a7746c6c0eb971860cca6
+Accepted RandicTriple 0025a51548c870755723d4e05860c6a8eafcbcd005ec76666a6aba60cce4eea7
+Accepted RandicArms 58192122497c3713f314e57a1d3dedbd73582e038ed8d4a609a57eb3349e8084
+Accepted RandicDelete 5918ed06c511e0464bf2bd2b81565ee65146dec741f6692aa6924287772b3564
+Accepted RandicPieces 75394076933b00fe8e26f91e1ef240cd77980fe5718a8a2aa7847979e4493ca4
+Accepted RandicBridge 13e5c7f0c02670c8b89419b421692814e9eef3f37927744f4d44e8a2d5ccb90d
+Accepted RandicThreshold e33620a01652f6ce3498fbcd0791fe6196c6f5337346e3c92a5893fd552f2d7d
+Accepted RandicValues 441afefe5c7854c035e70d5b8fdc6d72e8b11f5dccad8cea8db50f574d95c574
+Accepted RandicGram f473f392e681a637fec06007a38499dfe95ad28feb539dd15eb111ec0adbe149
+Accepted RandicSchur a2f664db8a06303a6928483ca929a49c72b45f376ec2852ecdf830afd7f7d2f3
+Accepted RandicRooting 25bc3dc7645681fe9f0c7fb37f282c54e1a7e33226c5db78b783482359b7a997
+Accepted RandicOrnament 75769bd4ce0961753604becea72b261f2b63ffdb95af7b48684d7219b5607973
+Accepted RandicSparse 363a4c73344b8ce3284c649c1c3f0f2440b8fa588f8f1417c15713746c6c925d
+Accepted RandicCertMass 6d71de4119c133f8bc12c716700b913d16867c70fb752bfea57b78d6986eadf3
+Accepted RandicSun 6197256e2d1f0ef8b2688e299861d7163e00a526dba51e5a1bdd3087b011699a
+Accepted RandicOrient 5e5201985222931e0c7da87f432ef69ac0622acb5e86ef7a945464ef058040c8
+Accepted RandicSpider 3d1af06c2cfe107afadbde162fd82555c0414f95781658ff80a4f78f5d60f48b
+Accepted RandicOrnDegrees 3e8f4aa5374b5ef60c1fa984bcb6dd2c62c339030871b016b2a70507ad982a7f
+Accepted RandicCoverage 8d57f8f367f8e585ff7eeaba2f5681a1726061bb637866be566ed1e3df51e214
+Accepted RandicSix f52a4bfbce0b825bee850e31185b7e5fd3be8c2ae26d658da43908a82c4dd50c
+Accepted RandicSite 87895cc6651524bf53ba8a9d9620a95aba8b2f01680892a0141e9dce2c7fb94d
+Accepted RandicCompressed bc60e7043396d36d173581698d4035510c85921e6c541cc9f76561471e872827
+Accepted RandicDouble 5964d94fcc71c119a445062d9bd9826ea24b9758c462416d39ca83293efe0ba7
+Accepted RandicComparison 00f39a893cc23ec055e05e30006041247468d949635c15bce7cf81d8440af062
+Accepted RandicRows 0aad00251c5d93aff1d752d6a6dc510ebd8a96ffe0ac485c7c718da8c2be045b
+Accepted RandicQuadratic d93b36d719454f175e2e7df2d3a453ec1f3edbe292855c02e774d10de54eacf3
+Accepted RandicBenchmark 381fcc1cfa41d4480d38b8bee87e7a1aedff6a6e20431ce84aec6d1083f911a6
+Accepted RandicSlots e7f725f4a24a971f3c655bad6d67d61acc0d90347309f136f0d959094229b126
+Accepted RandicModel 71a9fed6a446af82b8a4de67664b031cf526e884bc5e4964d50cf613a92863c2
+Accepted RandicDirect b4093febbf3da4dee247e820109357dbcdd0658b758df53a75055a64fb25d3c1
+Accepted RandicRegular 3ca59ffb39000b782db0311458c15314797a1813614175700e8791ece82a992c
+Accepted RandicGlobalLog 35b44e6e5b00a92b800af9fdabaa5c45c4be9546ee59bebb046d5b1875a6c1b0
+Accepted RandicExtremal ffa5f038dd2cbeed04412d6ea640450d05ba0d96a6a5a73122e697b4dcd69759
+Accepted RandicScaled 4d6be7ee7ee905a6fac62ca091a5018179fa8955f9848b3d60a009eaec30839f
+Accepted RandicDecor abca7b9932a76a61d2d3c11e96d77ae9c80e19c8ae064d407b2572b5a23c62ba
+Accepted RandicResolved 12c95b39614dc62a1d8025832f246fcd7e6e06eb07a3a532f1f1e098c96015fe
+Accepted RandicGlobalDeficit b06c2f82140cbbdb349e2514a27409fd27097ac218b11fb491b7353db7854dfb
+Accepted RandicChain bbb82797e1de17b24dc6007defb9cb756f76c3d59996e2105ddc2512030ae204
+Accepted RandicCosts fa1ea033fcaf87d21fb0652a2b0321cc39746cf71567ef8e05cf8c6e4f68bea4
+Accepted RandicTriangle 13d001e6373be8a4f0a80971a193d4959d19a9e364433a92739e318fe8866178
+Accepted RandicEquationThree 7e74d1b4ced4dea54f309f48e5dc1fd0efa39f5c542fdd5b4d91e1f4e76c325f
+Accepted RandicLeaf 1999be9da2cc54c4c895a0b4a8ad5be3958f0674abdc6264c6adc2d47ab65244
+Accepted RandicBare 45b7ba4a4624c078a71b183abefaa395e589ba51bb1577e2315818f1b4edd3ff
+Accepted RandicTinyDuo 0e759693980fdd2577511b988d232282685584d075e8bfd785418f77c4a5d598
+Accepted RandicSmall 615d8ef1118019be4efd8d8dfea48da27e40d97ad14c3d8c14777cc0b984cb4e
+Accepted RandicCharge 5a16d35ba689acd856553272754b7c3752999bc0d130432440e4c1ca225c2f68
+Accepted RandicGraphDeficit 10a99eda0d66741744e2d84c2560efd3375e02d51b543a98a0b34fb8a4640a56
+Accepted RandicLift ea5e117c3d5eb224a0296f5f8d18c21dd361e280a22f13a57c19b941c0278426
+Accepted RandicMarkedDegrees d3a15922957bedffea910f8997899f1ad6d0c5eb5b3b4b21326afe7250621b55
+Accepted RandicFamilies f64b2976a9f28234fbfd7df266a6d7f4abaf0aa7cfd9b79da2cffa3a2f866197
+Accepted RandicMatch d7bcc94c53619d8b92d52107c621a38fad86b43a258b3205643bcf4d15a35168
+Accepted RandicGrow 7d8e8dc7dac2d4e7ee4e0aabd3665229e73017a9db8c3c3f1f3ada9550451488
+Accepted RandicForestCheck 4c96fd9b7ff7f2a5e115e08fac8f9f5cb4a620999e87956e4b51575df5ae171e
+Accepted RandicPrune c63ce2d93ff42287cd8c38565ee1a687abdb251fd1d219b8100eaa0f9fcf8b82
+Accepted RandicBill fbb81456642924026fdcd3ed1f70dc16f78f61a444e8597fcbeb5bdc88437d6a
+Accepted RandicTransport 22b3a49f81a3d1a43e95f9921a680f61d5ca95102162e00f31f4f5b9d11f60d5
+Accepted RandicActualBill 9f11d961e0b1aa82eafc09fee4a3cdb4ed96ced0f26d0e4462a85991862af274
+Accepted RandicNoLeaves 2c27ac196bf353af0ad5caf726f180923ebee3aa588458ecc126f33045a5bf45
+Accepted RandicMany 5770cdb0fe5a23f7855afd8eea343f3a9ea22d7d8889434d89739c19320728aa
+Accepted RandicOne 768781270988b7769793c7cf81a16f036e94eb8ebea4428ecbf1c74add04c80b
+Accepted RandicComplete 406548eb11597ef2c349f37840858905dc88f8c44287e909904984df419af5a9
+Accepted RandicStatementAudit 4b96df8e45431a41cd79cc14c1bc6af0052b1181c7eb44913f71b76d217e6932
+Accepted RandicCorollaries 257f5cb166514494e307b8ff88663db49b2ddf1c792790e30987318bf1e2b941
+Accepted RandicCheck 25808a7682179b82bd9a879af2739f9213a46f0ce6e6f97bd558d0dc21a700dd
+Randic.MaximalRandic : Prop
+Randic.maximal_randic : Randic.MaximalRandic
+'RandicAnalytic.sqrt2_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.delta_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.double_sun_phi_strict_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.balanced_double_sun_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.common_neighbor_gain_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubicG_pos_of_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_table_row3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.cubic_k_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_sqrt_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.direct_leaf_u1_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.one_vertex_core_u1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.branch_k_ge_4_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.core_size_lt_ten_no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.core_size_lt_ten_one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.even_convex_monotone_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.benchmark_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicAnalytic.rational_similarity_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.double_sun_balanced_unique_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.double_sun_balance_strictly_better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_line2_monotone_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_u_ge_3_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.direct_leaf_u2_u1_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.one_vertex_core_u1_all_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.rational_similarity_edges_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.schur_arm_2x2_and_local_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.hermitian_ip_light_real_part' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.domination_sign_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.compression_order_and_parity' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.handshaking_le_s' depends on axioms: [propext, Quot.sound]
+'RandicRefExtended.section6_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicRefExtended.descartes_gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.tpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.outer_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.linear_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.enclosed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.passed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.divide_covers' depends on axioms: [propext, Quot.sound]
+'Randic.head_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.numerical_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.scaled_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.matrix_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.all_boxes_limit' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.certificate_checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.starting_boxes_covered' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.common_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.two_step_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.no_branch_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.branch_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.at_most_one_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.det_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.det_integrand_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.determinant_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.graph_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.primitive_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.kernel_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.kernel_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.log_term_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.log_term_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.scalar_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.delta_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.core_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.max_core_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.covered_of_pass' depends on axioms: [propext, Quot.sound]
+'Randic.covered_of_divide' depends on axioms: [propext, Quot.sound]
+'Randic.replay_covers' depends on axioms: [propext, Quot.sound]
+'Randic.hermitianR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.diagonal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.rotated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.sign_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.mask_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.sun_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.double_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.balanced_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.rejects_corruptions' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.checked_profile' depends on axioms: [propext, Lean.ofReduceBool]
+'Randic.gram_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.projected_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.forest_log_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.complex_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.shift_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.complex_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Global.Site.bare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Global.Site.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Global.graph_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Global.spanning_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Pendant.actual_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Gram.checked' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.Gram.all_envelopes' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.Gram.all_contractions' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.Grow.classified' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.Pendant.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Pendant.many' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.resolve_connected' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.maximal_randic' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'RandicStatementAudit.odd' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'RandicStatementAudit.even' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'RandicStatementAudit.sun_ok' depends on axioms: [propext]
+'RandicStatementAudit.pair_ok' depends on axioms: [propext]
+'RandicStatementAudit.triangle_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RandicStatementAudit.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.Gram.rejects_corruptions' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Randic.odd_eq_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.even_eq_iff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.tree_of_sun_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.tree_of_double_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.sun_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.double_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Randic.tree_extremal' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Randic.maximizer_is_tree' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checked 95 modules and 121 axiom reports in 512.438 seconds
+Verified Randic.maximal_randic : Randic.MaximalRandic
