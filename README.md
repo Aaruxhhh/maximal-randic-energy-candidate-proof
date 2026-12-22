@@ -60,7 +60,7 @@ That’s what got me interested in Lean. I kept asking what could go wrong, espe
 
 ## Citation and license
 
-Aarush Rawal. *Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture*. Preprint, v2.1.0.
+Aarush Rawal. *Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture*. Preprint, v2.1.0. Zenodo, 22 December 2026. [10.5281/zenodo.25531839](https://doi.org/10.5281/zenodo.25531839).
 
 [Zenodo archive for all versions](https://doi.org/10.5281/zenodo.25460174) · [Previous release, v2.0.0](https://doi.org/10.5281/zenodo.25520523)
 

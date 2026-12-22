@@ -1,5 +1,9 @@
 # v2.1.0 · Equality cases, tree corollaries and stronger verification
 
+**Zenodo DOI** [10.5281/zenodo.25531839](https://doi.org/10.5281/zenodo.25531839)
+
+The DOI-stamped PDF and ZIP include citation updates made after archiving. The proof sources and certificates are identical to those in the original tag.
+
 This version adds formal proofs of the full equality classification and the tree corollaries. The original conjecture statement and energy definition are unchanged from [v2.0.0](https://doi.org/10.5281/zenodo.25520523).
 
 ## Mathematics
