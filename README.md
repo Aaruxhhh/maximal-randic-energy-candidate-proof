@@ -58,6 +58,8 @@ That’s what got me interested in Lean. I kept asking what could go wrong, espe
 
 [Aarush Rawal](https://orcid.org/0009-0006-0951-9644) directed the investigation and curated the materials. Generative AI produced the argument, manuscript, formalization and code. [Questions and corrections](https://github.com/Aaruxhhh/maximal-randic-energy-candidate-proof/issues) are welcome.
 
+[Aarush Rawal’s personal website](https://aaruxhhh.github.io/) includes an interactive illustration of the sun and balanced double sun.
+
 ## Citation and license
 
 Aarush Rawal. *Maximal Randić Energy of Connected Graphs — A Computer-Assisted Proof and Lean 4 Formalization of the Gutman–Furtula–Bozkurt Conjecture*. Preprint, v2.1.0. Zenodo, 22 December 2026. [10.5281/zenodo.25531839](https://doi.org/10.5281/zenodo.25531839).
